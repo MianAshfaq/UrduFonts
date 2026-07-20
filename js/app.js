@@ -64,7 +64,7 @@
     card._fontData = font;
     card.querySelector(".font-index").textContent = String(visibleIndex + 1).padStart(3, "0");
     card.querySelector("h3").textContent = font.name;
-    card.querySelector(".font-meta").textContent = `${font.styleName} · ${font.sizeLabel}`;
+    card.querySelector(".font-meta").textContent = `${font.styleName} · ${font.sizeLabel} · Credit: ${font.credit}`;
     const preview = card.querySelector(".font-preview");
     preview.textContent = state.sample || defaultSample;
     preview.style.fontFamily = JSON.stringify(font.family);
@@ -173,4 +173,3 @@
       emptyState.hidden = false;
     });
 })();
-

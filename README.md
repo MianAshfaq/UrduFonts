@@ -77,5 +77,12 @@ The build report records every accepted and rejected source file.
 
 ## License notes
 
-This repository is a technical archive, not a blanket license grant. Font files retain their original embedded copyright and license metadata where available. Rights remain with their respective designers, foundries, and copyright holders. Review the applicable license before commercial use, modification, or redistribution. Microsoft and Adobe font names, where present in the source collection, are trademarks of their respective owners.
+### With appreciation
 
+Our sincere thanks to every designer, calligrapher, typographer, engineer, foundry, and contributor whose patience and artistry made these fonts possible. Their work preserves the character of Urdu, expands its digital future, and gives writers, publishers, and developers a richer voice. Every individual font page displays embedded designer or manufacturer attribution when the source font provides it, together with a general acknowledgement when it does not.
+
+### Font developer and rights disclaimer
+
+This repository is an independent technical archive, not a blanket license grant. UrduFonts does not claim authorship, ownership, endorsement, sponsorship, or affiliation with any font’s designer, developer, foundry, publisher, or rights holder. Every font remains the intellectual work and property of its original creator(s) and rights holder(s).
+
+Font files retain their original embedded copyright and license metadata where available. A missing, incomplete, or inaccurate metadata record does not diminish the creator’s contribution or legal rights. Review the original license before commercial use, modification, embedding, or redistribution. Microsoft and Adobe font names, where present in the source collection, are trademarks of their respective owners. Rights holders and creators may open a GitHub issue to request corrected attribution or removal.

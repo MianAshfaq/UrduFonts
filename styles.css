@@ -122,6 +122,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .code-card.accent { border-color: color-mix(in srgb, var(--gold), transparent 30%); }
 footer { width: min(1280px, calc(100% - 80px)); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; gap: 30px; padding: 55px 0; color: var(--muted); font-size: .72rem; }
 footer p:last-child { text-align: right; }
+.gratitude-section { width: min(1280px, calc(100% - 80px)); margin: 0 auto; display: grid; grid-template-columns: 100px .9fr 1.1fr; gap: clamp(30px, 6vw, 90px); align-items: start; padding: 105px 0; }
+.gratitude-mark, .credit-mark { display: grid; place-items: center; color: var(--gold); font-family: Georgia, serif; }
+.gratitude-mark { width: 76px; height: 76px; border: 1px solid var(--line); border-radius: 50%; font-size: 1.5rem; }
+.gratitude-section h2 { margin: 12px 0 0; font-family: Georgia, serif; font-size: clamp(2.4rem, 4vw, 4.4rem); font-weight: 400; line-height: 1.04; letter-spacing: -.045em; }
+.gratitude-section p { margin-top: 0; color: var(--muted); line-height: 1.75; }
+.gratitude-section .disclaimer { margin-top: 25px; padding-top: 25px; border-top: 1px solid var(--line); font-size: .78rem; }
 
 .toast { position: fixed; z-index: 50; left: 50%; bottom: 28px; transform: translate(-50%, 20px); padding: 11px 18px; border-radius: 999px; background: var(--ink); color: var(--paper); opacity: 0; pointer-events: none; transition: .2s; box-shadow: var(--shadow); font-size: .76rem; font-weight: 700; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -148,6 +154,10 @@ footer p:last-child { text-align: right; }
 .code-panel p { color: var(--muted); }
 .code-panel pre { padding: 18px; border-radius: 6px; overflow-x: auto; background: var(--paper-deep); color: var(--ink); font-size: .78rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .license-note { margin-top: 18px; color: var(--muted); font-size: .76rem; line-height: 1.6; direction: ltr; }
+.creator-credit { margin-top: 18px; display: grid; grid-template-columns: 70px 1fr; gap: 28px; align-items: start; border: 1px solid color-mix(in srgb, var(--gold), transparent 35%); border-radius: 10px; background: color-mix(in srgb, var(--gold), transparent 92%); padding: 32px; }
+.credit-mark { width: 58px; height: 58px; border-radius: 50%; background: var(--green); color: var(--paper); }
+.creator-credit h2 { margin: 8px 0 10px; font-family: Georgia, serif; font-size: 1.8rem; font-weight: 500; }
+.creator-credit p { margin: 0; color: var(--muted); line-height: 1.7; }
 
 @media (max-width: 980px) {
   .hero { grid-template-columns: 1fr 1fr; width: min(100% - 48px, 900px); gap: 45px; }
@@ -172,11 +182,13 @@ footer p:last-child { text-align: right; }
   .font-grid { grid-template-columns: 1fr; }
   .font-card { min-height: 360px; }
   .quick-start { padding: 80px 24px; }
+  .gratitude-section { width: calc(100% - 32px); grid-template-columns: 1fr; gap: 22px; padding: 75px 0; }
   footer { width: calc(100% - 32px); grid-template-columns: 1fr; }
   footer p:last-child { text-align: left; }
   .detail-shell, .site-header.compact { width: calc(100% - 28px); }
   .detail-hero { padding: 38px 18px; }
   .detail-grid { grid-template-columns: 1fr; }
+  .creator-credit { grid-template-columns: 1fr; padding: 24px 18px; }
   .info-panel, .code-panel, .license-note { padding: 24px 18px; }
 }
 
@@ -184,4 +196,3 @@ footer p:last-child { text-align: right; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
-
