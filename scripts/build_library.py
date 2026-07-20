@@ -137,9 +137,10 @@ def font_page(font: dict[str, object]) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta name="description" content="Preview and use {title} Urdu font in websites, digital platforms, and software applications.">
   <title>{title} — UrduFonts</title>
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=20260720-3">
   <link rel="stylesheet" href="../{font['css']}">
 </head>
 <body class="font-detail-page">
@@ -177,7 +178,7 @@ def font_page(font: dict[str, object]) -> str:
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script>window.FONT_DATA = {data};</script>
-  <script src="../js/font-page.js"></script>
+  <script src="../js/font-page.js?v=20260720-3"></script>
 </body>
 </html>
 """

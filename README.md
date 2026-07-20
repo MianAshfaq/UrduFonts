@@ -17,12 +17,12 @@ A searchable, GitHub Pages-hosted Urdu font library and lightweight font CDN. Th
 Open the live library, choose a font, and copy its exact link and family name. A typical setup looks like:
 
 ```html
-<link rel="stylesheet" href="https://mianashfaq.github.io/UrduFonts/css/jameel-noori-nastaleeq-regular-1.css">
+<link rel="stylesheet" href="https://mianashfaq.github.io/UrduFonts/css/jameel-noori-kasheeda-regular-1.css">
 ```
 
 ```css
 .urdu-text {
-  font-family: "Jameel Noori Nastaleeq";
+  font-family: "Jameel Noori Kasheeda";
 }
 ```
 
@@ -38,14 +38,11 @@ Individual stylesheets load WOFF2 first, with WOFF and TTF fallbacks.
 
 ## Websites, platforms, and applications
 
-The library works with standard websites, CMS platforms, publishing systems, Blogger and WordPress themes, web applications, hybrid applications, and software that supports custom CSS or web-font files. Use the hosted CSS link for web projects, or download WOFF2, WOFF, or TTF for a platform that requires local application assets.
+The library works with standard websites, CMS platforms, publishing systems, WordPress themes, web applications, hybrid applications, and software that supports custom CSS or web-font files. Use the hosted CSS link for web projects, or download WOFF2, WOFF, or TTF for a platform that requires local application assets.
 
-### Blogger example
-
-1. Open **Theme → Edit HTML** in Blogger.
-2. Paste the chosen font's `<link>` immediately before `</head>`.
-3. Add the copied `font-family` rule to the relevant selector, for example `.post-body`.
-4. Save the theme and refresh the blog.
+1. Add the chosen font's `<link>` inside the website or application `<head>`.
+2. Apply the copied `font-family` rule to the required selector, such as `.urdu-text`.
+3. Save, publish, and refresh the website or application.
 
 Every individual preview page contains the exact HTML link and CSS declaration with copy buttons.
 

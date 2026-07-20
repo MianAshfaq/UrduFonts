@@ -11,7 +11,6 @@
   const loadMore = document.querySelector("#load-more");
   const alphabet = document.querySelector("#alphabet");
   const toast = document.querySelector("#toast");
-  const loadedCss = new Set();
   const cssPromises = new Map();
   let toastTimer;
 
@@ -52,19 +51,18 @@
       link.addEventListener("load", resolve, { once: true });
       link.addEventListener("error", resolve, { once: true });
       document.head.append(link);
-      loadedCss.add(font.css);
     });
     cssPromises.set(font.css, promise);
     return promise;
   }
 
-  function startHeroShowcase(fonts) {
+  async function startHeroShowcase(fonts) {
     const preview = document.querySelector("#hero-font-preview");
     const label = document.querySelector("#specimen-font-name");
     if (!preview || !label || !fonts.length) return;
-    const jameel = fonts.find((font) => font.slug === "jameel-noori-nastaleeq-regular-1");
-    const lightweight = fonts.filter((font) => font !== jameel && font.size < 1_500_000);
-    const showcase = [jameel, ...lightweight].filter(Boolean);
+    const jameelKasheeda = fonts.find((font) => font.slug === "jameel-noori-kasheeda-regular-1");
+    const lightweight = fonts.filter((font) => font !== jameelKasheeda && font.size < 1_500_000);
+    const showcase = [jameelKasheeda, ...lightweight].filter(Boolean);
     let index = 0;
 
     const display = async (font, animate = true) => {
@@ -77,14 +75,16 @@
       }, animate ? 180 : 0);
     };
 
-    display(showcase[0], false);
+    await display(showcase[0], false);
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || showcase.length < 2) return;
     loadFontCss(showcase[1]);
-    window.setInterval(() => {
+    const advance = async () => {
       index = (index + 1) % showcase.length;
-      display(showcase[index]);
+      await display(showcase[index]);
       loadFontCss(showcase[(index + 1) % showcase.length]);
-    }, 1450);
+      window.setTimeout(advance, 1450);
+    };
+    window.setTimeout(advance, 2600);
   }
 
   const observer = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
