@@ -1,0 +1,10 @@
+@font-face {
+  font-family: "XB Tabriz";
+  src:
+    url("../fonts/X/xb-tabriz-italic-1.woff2") format("woff2"),
+    url("../fonts/X/xb-tabriz-italic-1.woff") format("woff"),
+    url("../fonts/X/xb-tabriz-italic-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}

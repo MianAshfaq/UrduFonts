@@ -1,0 +1,10 @@
+@font-face {
+  font-family: "Kaneez";
+  src:
+    url("../fonts/K/kaneez-regular-1.woff2") format("woff2"),
+    url("../fonts/K/kaneez-regular-1.woff") format("woff"),
+    url("../fonts/K/kaneez-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,0 +1,54 @@
+@font-face {
+  font-family: "Hadith Light";
+  src:
+    url("../fonts/H/hadith-light-regular-1.woff2") format("woff2"),
+    url("../fonts/H/hadith-light-regular-1.woff") format("woff"),
+    url("../fonts/H/hadith-light-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Haider";
+  src:
+    url("../fonts/H/haider-regular-1.woff2") format("woff2"),
+    url("../fonts/H/haider-regular-1.woff") format("woff"),
+    url("../fonts/H/haider-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hassan LT Bold";
+  src:
+    url("../fonts/H/hassan-lt-bold-regular-1.woff2") format("woff2"),
+    url("../fonts/H/hassan-lt-bold-regular-1.woff") format("woff"),
+    url("../fonts/H/hassan-lt-bold-regular-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Helvetica World";
+  src:
+    url("../fonts/H/helvetica-world-bold-1.woff2") format("woff2"),
+    url("../fonts/H/helvetica-world-bold-1.woff") format("woff"),
+    url("../fonts/H/helvetica-world-bold-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Helvetica World";
+  src:
+    url("../fonts/H/helvetica-world-bold-italic-1.woff2") format("woff2"),
+    url("../fonts/H/helvetica-world-bold-italic-1.woff") format("woff"),
+    url("../fonts/H/helvetica-world-bold-italic-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}

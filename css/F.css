@@ -1,0 +1,76 @@
+@font-face {
+  font-family: "Faiz Lahori Nastaleeq";
+  src:
+    url("../fonts/F/faiz-lahori-nastaleeq-regular-1.woff2") format("woff2"),
+    url("../fonts/F/faiz-lahori-nastaleeq-regular-1.woff") format("woff"),
+    url("../fonts/F/faiz-lahori-nastaleeq-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fajer Noori Nastalique";
+  src:
+    url("../fonts/F/fajer-noori-nastalique-regular-1.woff2") format("woff2"),
+    url("../fonts/F/fajer-noori-nastalique-regular-1.woff") format("woff"),
+    url("../fonts/F/fajer-noori-nastalique-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Farsi Simple Bold";
+  src:
+    url("../fonts/F/farsi-simple-bold-regular-1-1.woff2") format("woff2"),
+    url("../fonts/F/farsi-simple-bold-regular-1-1.woff") format("woff"),
+    url("../fonts/F/farsi-simple-bold-regular-1-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Farsi Simple Bold";
+  src:
+    url("../fonts/F/farsi-simple-bold-regular-1-2.woff2") format("woff2"),
+    url("../fonts/F/farsi-simple-bold-regular-1-2.woff") format("woff"),
+    url("../fonts/F/farsi-simple-bold-regular-1-2.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Farsi Unicode";
+  src:
+    url("../fonts/F/farsi-unicode-regular-1.woff2") format("woff2"),
+    url("../fonts/F/farsi-unicode-regular-1.woff") format("woff"),
+    url("../fonts/F/farsi-unicode-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fazal";
+  src:
+    url("../fonts/F/fazal-regular-1.woff2") format("woff2"),
+    url("../fonts/F/fazal-regular-1.woff") format("woff"),
+    url("../fonts/F/fazal-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Firoz Unicode";
+  src:
+    url("../fonts/F/firoz-unicode-regular-1.woff2") format("woff2"),
+    url("../fonts/F/firoz-unicode-regular-1.woff") format("woff"),
+    url("../fonts/F/firoz-unicode-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

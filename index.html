@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A fast, searchable library and CDN for hundreds of Urdu fonts, ready for websites and Blogger.">
+  <meta name="theme-color" content="#173f35">
+  <title>UrduFonts — Urdu type, ready for the web</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="UrduFonts home"><span class="brand-mark">اُ</span><span>UrduFonts</span></a>
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="#library">Browse</a>
+      <a href="#quick-start">Use on Blogger</a>
+      <a href="https://github.com/MianAshfaq/UrduFonts" id="github-link">GitHub</a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">OPEN URDU FONT LIBRARY</div>
+        <h1>Urdu type,<br><em>ready for the web.</em></h1>
+        <p>Browse, test, and use <strong id="hero-count">hundreds of</strong> Urdu fonts without installing a single file.</p>
+        <a class="primary-button" href="#library">Explore the library <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-specimen" aria-label="Urdu typography specimen">
+        <span class="specimen-label">A living archive of Urdu type</span>
+        <p lang="ur" dir="rtl">خوش<br>آمدید</p>
+        <div class="specimen-footer"><span>پاکستان</span><span>اردو • 01</span></div>
+      </div>
+    </section>
+
+    <section class="feature-strip" aria-label="Library benefits">
+      <div><strong>01</strong><span>Instant preview<br><small>No installation needed</small></span></div>
+      <div><strong>02</strong><span>Web-ready files<br><small>WOFF2 · WOFF · TTF</small></span></div>
+      <div><strong>03</strong><span>Blogger friendly<br><small>Copy, paste, publish</small></span></div>
+    </section>
+
+    <section class="library-section" id="library">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE COLLECTION</div><h2>Find your voice.</h2></div>
+        <p>Search by font or family name, then type your own phrase to see it across the collection.</p>
+      </div>
+
+      <div class="library-toolbar">
+        <label class="search-field">
+          <span aria-hidden="true">⌕</span>
+          <span class="sr-only">Search fonts</span>
+          <input id="font-search" type="search" autocomplete="off" placeholder="Search fonts — try Noori, Nastaleeq…">
+          <kbd>/</kbd>
+        </label>
+        <label class="sample-field">
+          <span>Preview text</span>
+          <input id="sample-input" lang="ur" dir="rtl" value="اردو زبان بہت خوبصورت ہے" aria-label="Custom preview text">
+        </label>
+      </div>
+
+      <div class="alphabet" id="alphabet" aria-label="Filter by first letter"></div>
+      <div class="results-bar"><p id="result-count" aria-live="polite">Loading the collection…</p><button id="clear-filters" class="text-button" type="button">Clear filters</button></div>
+      <div class="font-grid" id="font-grid" aria-busy="true"></div>
+      <div class="empty-state" id="empty-state" hidden><span>اب</span><h3>No matching fonts</h3><p>Try a shorter name or clear the alphabet filter.</p></div>
+      <div class="load-more-wrap"><button id="load-more" class="secondary-button load-more" type="button" hidden>Show more fonts</button></div>
+    </section>
+
+    <section class="quick-start" id="quick-start">
+      <div><div class="eyebrow">TWO-LINE SETUP</div><h2>From library to Blogger<br>in under a minute.</h2><p>Every font has its own lightweight stylesheet. Copy the link from any card, paste it in your theme, and apply the family name.</p></div>
+      <div class="code-stack" dir="ltr">
+        <div class="code-card"><span>01 · Load one font</span><pre><code>&lt;link rel="stylesheet" href="…/css/YourFont.css"&gt;</code></pre></div>
+        <div class="code-card accent"><span>02 · Apply it</span><pre><code>.post-body { font-family: "Your Font"; }</code></pre></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="index.html"><span class="brand-mark">اُ</span><span>UrduFonts</span></a>
+    <p>A community font archive for Urdu creators, publishers, and developers.</p>
+    <p>Font rights remain with their respective creators. Verify licensing before use.</p>
+  </footer>
+
+  <template id="font-card-template">
+    <article class="font-card">
+      <div class="card-top"><span class="font-index"></span><span class="font-format">WOFF2</span></div>
+      <div class="font-title-row"><div><h3></h3><p class="font-meta"></p></div><button class="copy-name icon-copy" type="button" title="Copy font name" aria-label="Copy font name">⧉</button></div>
+      <p class="font-preview" lang="ur" dir="rtl"></p>
+      <div class="card-actions">
+        <a class="preview-link">Open page</a>
+        <button class="copy-css" type="button">Copy CSS</button>
+        <button class="copy-html" type="button">Copy HTML</button>
+        <a class="download-link" download>Download</a>
+      </div>
+    </article>
+  </template>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
+

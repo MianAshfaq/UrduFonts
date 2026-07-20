@@ -1,0 +1,10 @@
+@font-face {
+  font-family: "XB Riyaz";
+  src:
+    url("../fonts/X/xb-riyaz-bold-italic-1.woff2") format("woff2"),
+    url("../fonts/X/xb-riyaz-bold-italic-1.woff") format("woff"),
+    url("../fonts/X/xb-riyaz-bold-italic-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}

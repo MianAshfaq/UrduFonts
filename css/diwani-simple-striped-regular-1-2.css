@@ -1,0 +1,10 @@
+@font-face {
+  font-family: "Diwani Simple Striped";
+  src:
+    url("../fonts/D/diwani-simple-striped-regular-1-2.woff2") format("woff2"),
+    url("../fonts/D/diwani-simple-striped-regular-1-2.woff") format("woff"),
+    url("../fonts/D/diwani-simple-striped-regular-1-2.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

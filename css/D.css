@@ -1,0 +1,65 @@
+@font-face {
+  font-family: "DecoType Thuluth";
+  src:
+    url("../fonts/D/decotype-thuluth-regular-1-1.woff2") format("woff2"),
+    url("../fonts/D/decotype-thuluth-regular-1-1.woff") format("woff"),
+    url("../fonts/D/decotype-thuluth-regular-1-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Diwani Bent";
+  src:
+    url("../fonts/D/diwani-bent-regular-1-1.woff2") format("woff2"),
+    url("../fonts/D/diwani-bent-regular-1-1.woff") format("woff"),
+    url("../fonts/D/diwani-bent-regular-1-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Diwani Letter";
+  src:
+    url("../fonts/D/diwani-letter-regular-1-1.woff2") format("woff2"),
+    url("../fonts/D/diwani-letter-regular-1-1.woff") format("woff"),
+    url("../fonts/D/diwani-letter-regular-1-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Diwani Simple Striped";
+  src:
+    url("../fonts/D/diwani-simple-striped-regular-1-1.woff2") format("woff2"),
+    url("../fonts/D/diwani-simple-striped-regular-1-1.woff") format("woff"),
+    url("../fonts/D/diwani-simple-striped-regular-1-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Diwani Simple Striped";
+  src:
+    url("../fonts/D/diwani-simple-striped-regular-1-2.woff2") format("woff2"),
+    url("../fonts/D/diwani-simple-striped-regular-1-2.woff") format("woff"),
+    url("../fonts/D/diwani-simple-striped-regular-1-2.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Dubai Unicode";
+  src:
+    url("../fonts/D/dubai-unicode-regular-1.woff2") format("woff2"),
+    url("../fonts/D/dubai-unicode-regular-1.woff") format("woff"),
+    url("../fonts/D/dubai-unicode-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

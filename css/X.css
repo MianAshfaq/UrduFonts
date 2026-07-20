@@ -1,0 +1,340 @@
+@font-face {
+  font-family: "XB Kayhan";
+  src:
+    url("../fonts/X/xb-kayhan-bold-1.woff2") format("woff2"),
+    url("../fonts/X/xb-kayhan-bold-1.woff") format("woff"),
+    url("../fonts/X/xb-kayhan-bold-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XB Kayhan";
+  src:
+    url("../fonts/X/xb-kayhan-bold-italic-1.woff2") format("woff2"),
+    url("../fonts/X/xb-kayhan-bold-italic-1.woff") format("woff"),
+    url("../fonts/X/xb-kayhan-bold-italic-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XB Kayhan";
+  src:
+    url("../fonts/X/xb-kayhan-italic-1.woff2") format("woff2"),
+    url("../fonts/X/xb-kayhan-italic-1.woff") format("woff"),
+    url("../fonts/X/xb-kayhan-italic-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XB Kayhan Navaar";
+  src:
+    url("../fonts/X/xb-kayhan-navaar-regular-1.woff2") format("woff2"),
+    url("../fonts/X/xb-kayhan-navaar-regular-1.woff") format("woff"),
+    url("../fonts/X/xb-kayhan-navaar-regular-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XB Kayhan Pook";
+  src:
+    url("../fonts/X/xb-kayhan-pook-regular-1.woff2") format("woff2"),
+    url("../fonts/X/xb-kayhan-pook-regular-1.woff") format("woff"),
+    url("../fonts/X/xb-kayhan-pook-regular-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XB Kayhan";
+  src:
+    url("../fonts/X/xb-kayhan-regular-1.woff2") format("woff2"),
+    url("../fonts/X/xb-kayhan-regular-1.woff") format("woff"),
+    url("../fonts/X/xb-kayhan-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XB Riyaz";
+  src:
+    url("../fonts/X/xb-riyaz-bold-italic-1.woff2") format("woff2"),
+    url("../fonts/X/xb-riyaz-bold-italic-1.woff") format("woff"),
+    url("../fonts/X/xb-riyaz-bold-italic-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XB Riyaz";
+  src:
+    url("../fonts/X/xb-riyaz-italic-1.woff2") format("woff2"),
+    url("../fonts/X/xb-riyaz-italic-1.woff") format("woff"),
+    url("../fonts/X/xb-riyaz-italic-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XB Riyaz";
+  src:
+    url("../fonts/X/xb-riyaz-regular-1.woff2") format("woff2"),
+    url("../fonts/X/xb-riyaz-regular-1.woff") format("woff"),
+    url("../fonts/X/xb-riyaz-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XB Roya";
+  src:
+    url("../fonts/X/xb-roya-bold-1.woff2") format("woff2"),
+    url("../fonts/X/xb-roya-bold-1.woff") format("woff"),
+    url("../fonts/X/xb-roya-bold-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XB Roya";
+  src:
+    url("../fonts/X/xb-roya-italic-1.woff2") format("woff2"),
+    url("../fonts/X/xb-roya-italic-1.woff") format("woff"),
+    url("../fonts/X/xb-roya-italic-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XB Roya";
+  src:
+    url("../fonts/X/xb-roya-regular-1.woff2") format("woff2"),
+    url("../fonts/X/xb-roya-regular-1.woff") format("woff"),
+    url("../fonts/X/xb-roya-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XB Shafigh Kurd";
+  src:
+    url("../fonts/X/xb-shafigh-kurd-bold-italic-1.woff2") format("woff2"),
+    url("../fonts/X/xb-shafigh-kurd-bold-italic-1.woff") format("woff"),
+    url("../fonts/X/xb-shafigh-kurd-bold-italic-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XB Tabriz";
+  src:
+    url("../fonts/X/xb-tabriz-bold-1.woff2") format("woff2"),
+    url("../fonts/X/xb-tabriz-bold-1.woff") format("woff"),
+    url("../fonts/X/xb-tabriz-bold-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XB Tabriz";
+  src:
+    url("../fonts/X/xb-tabriz-bold-italic-1.woff2") format("woff2"),
+    url("../fonts/X/xb-tabriz-bold-italic-1.woff") format("woff"),
+    url("../fonts/X/xb-tabriz-bold-italic-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XB Tabriz";
+  src:
+    url("../fonts/X/xb-tabriz-italic-1.woff2") format("woff2"),
+    url("../fonts/X/xb-tabriz-italic-1.woff") format("woff"),
+    url("../fonts/X/xb-tabriz-italic-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XB Tabriz";
+  src:
+    url("../fonts/X/xb-tabriz-regular-1.woff2") format("woff2"),
+    url("../fonts/X/xb-tabriz-regular-1.woff") format("woff"),
+    url("../fonts/X/xb-tabriz-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XB Titre";
+  src:
+    url("../fonts/X/xb-titre-italic-1.woff2") format("woff2"),
+    url("../fonts/X/xb-titre-italic-1.woff") format("woff"),
+    url("../fonts/X/xb-titre-italic-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XB Titre";
+  src:
+    url("../fonts/X/xb-titre-regular-1.woff2") format("woff2"),
+    url("../fonts/X/xb-titre-regular-1.woff") format("woff"),
+    url("../fonts/X/xb-titre-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XB Titre Shadow";
+  src:
+    url("../fonts/X/xb-titre-shadow-italic-1.woff2") format("woff2"),
+    url("../fonts/X/xb-titre-shadow-italic-1.woff") format("woff"),
+    url("../fonts/X/xb-titre-shadow-italic-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XB Yagut";
+  src:
+    url("../fonts/X/xb-yagut-bold-italic-1.woff2") format("woff2"),
+    url("../fonts/X/xb-yagut-bold-italic-1.woff") format("woff"),
+    url("../fonts/X/xb-yagut-bold-italic-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XB Yagut";
+  src:
+    url("../fonts/X/xb-yagut-italic-1.woff2") format("woff2"),
+    url("../fonts/X/xb-yagut-italic-1.woff") format("woff"),
+    url("../fonts/X/xb-yagut-italic-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XB Zar";
+  src:
+    url("../fonts/X/xb-zar-bold-italic-1.woff2") format("woff2"),
+    url("../fonts/X/xb-zar-bold-italic-1.woff") format("woff"),
+    url("../fonts/X/xb-zar-bold-italic-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XB Zar";
+  src:
+    url("../fonts/X/xb-zar-italic-1.woff2") format("woff2"),
+    url("../fonts/X/xb-zar-italic-1.woff") format("woff"),
+    url("../fonts/X/xb-zar-italic-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XB Zar";
+  src:
+    url("../fonts/X/xb-zar-regular-1.woff2") format("woff2"),
+    url("../fonts/X/xb-zar-regular-1.woff") format("woff"),
+    url("../fonts/X/xb-zar-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XM Traffic";
+  src:
+    url("../fonts/X/xm-traffic-bold-1.woff2") format("woff2"),
+    url("../fonts/X/xm-traffic-bold-1.woff") format("woff"),
+    url("../fonts/X/xm-traffic-bold-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XM Traffic";
+  src:
+    url("../fonts/X/xm-traffic-bold-italic-1.woff2") format("woff2"),
+    url("../fonts/X/xm-traffic-bold-italic-1.woff") format("woff"),
+    url("../fonts/X/xm-traffic-bold-italic-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XM Vahid";
+  src:
+    url("../fonts/X/xm-vahid-bold-1.woff2") format("woff2"),
+    url("../fonts/X/xm-vahid-bold-1.woff") format("woff"),
+    url("../fonts/X/xm-vahid-bold-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XM Vahid";
+  src:
+    url("../fonts/X/xm-vahid-italic-1.woff2") format("woff2"),
+    url("../fonts/X/xm-vahid-italic-1.woff") format("woff"),
+    url("../fonts/X/xm-vahid-italic-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XP Ziba";
+  src:
+    url("../fonts/X/xp-ziba-italic-1.woff2") format("woff2"),
+    url("../fonts/X/xp-ziba-italic-1.woff") format("woff"),
+    url("../fonts/X/xp-ziba-italic-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XP Ziba";
+  src:
+    url("../fonts/X/xp-ziba-regular-1.woff2") format("woff2"),
+    url("../fonts/X/xp-ziba-regular-1.woff") format("woff"),
+    url("../fonts/X/xp-ziba-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

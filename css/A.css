@@ -1,0 +1,1055 @@
+@font-face {
+  font-family: "AA Sameer Almas";
+  src:
+    url("../fonts/A/aa-sameer-almas-regular-1-1.woff2") format("woff2"),
+    url("../fonts/A/aa-sameer-almas-regular-1-1.woff") format("woff"),
+    url("../fonts/A/aa-sameer-almas-regular-1-1.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AA Sameer Almas";
+  src:
+    url("../fonts/A/aa-sameer-almas-regular-1.woff2") format("woff2"),
+    url("../fonts/A/aa-sameer-almas-regular-1.woff") format("woff"),
+    url("../fonts/A/aa-sameer-almas-regular-1.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AA Sameer Armaa Unicode";
+  src:
+    url("../fonts/A/aa-sameer-armaa-unicode-regular-1.woff2") format("woff2"),
+    url("../fonts/A/aa-sameer-armaa-unicode-regular-1.woff") format("woff"),
+    url("../fonts/A/aa-sameer-armaa-unicode-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AA Sameer Asmaak";
+  src:
+    url("../fonts/A/aa-sameer-asmaak-regular-1.woff2") format("woff2"),
+    url("../fonts/A/aa-sameer-asmaak-regular-1.woff") format("woff"),
+    url("../fonts/A/aa-sameer-asmaak-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AA Sameer Kelk";
+  src:
+    url("../fonts/A/aa-sameer-kelk-regular-1.woff2") format("woff2"),
+    url("../fonts/A/aa-sameer-kelk-regular-1.woff") format("woff"),
+    url("../fonts/A/aa-sameer-kelk-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AA Sameer Khashab Bold";
+  src:
+    url("../fonts/A/aa-sameer-khashab-bold-regular-1.woff2") format("woff2"),
+    url("../fonts/A/aa-sameer-khashab-bold-regular-1.woff") format("woff"),
+    url("../fonts/A/aa-sameer-khashab-bold-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AA Sameer Mosan";
+  src:
+    url("../fonts/A/aa-sameer-mosan-regular-1.woff2") format("woff2"),
+    url("../fonts/A/aa-sameer-mosan-regular-1.woff") format("woff"),
+    url("../fonts/A/aa-sameer-mosan-regular-1.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AA Sameer Qamri";
+  src:
+    url("../fonts/A/aa-sameer-qamri-regular-1.woff2") format("woff2"),
+    url("../fonts/A/aa-sameer-qamri-regular-1.woff") format("woff"),
+    url("../fonts/A/aa-sameer-qamri-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AA Sameer Rafiya Unicode";
+  src:
+    url("../fonts/A/aa-sameer-rafiya-unicode-regular-1.woff2") format("woff2"),
+    url("../fonts/A/aa-sameer-rafiya-unicode-regular-1.woff") format("woff"),
+    url("../fonts/A/aa-sameer-rafiya-unicode-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AA Sameer Ropiya";
+  src:
+    url("../fonts/A/aa-sameer-ropiya-regular-1.woff2") format("woff2"),
+    url("../fonts/A/aa-sameer-ropiya-regular-1.woff") format("woff"),
+    url("../fonts/A/aa-sameer-ropiya-regular-1.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AA Sameer Sagar Nastaleeq Bold";
+  src:
+    url("../fonts/A/aa-sameer-sagar-nastaleeq-bold-regular-1.woff2") format("woff2"),
+    url("../fonts/A/aa-sameer-sagar-nastaleeq-bold-regular-1.woff") format("woff"),
+    url("../fonts/A/aa-sameer-sagar-nastaleeq-bold-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Aadil";
+  src:
+    url("../fonts/A/aadil-regular-1.woff2") format("woff2"),
+    url("../fonts/A/aadil-regular-1.woff") format("woff"),
+    url("../fonts/A/aadil-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Aasar Unicode";
+  src:
+    url("../fonts/A/aasar-unicode-regular-1.woff2") format("woff2"),
+    url("../fonts/A/aasar-unicode-regular-1.woff") format("woff"),
+    url("../fonts/A/aasar-unicode-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Adobe Arabic";
+  src:
+    url("../fonts/A/adobe-arabic-bold-1.woff2") format("woff2"),
+    url("../fonts/A/adobe-arabic-bold-1.woff") format("woff"),
+    url("../fonts/A/adobe-arabic-bold-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Adobe Arabic";
+  src:
+    url("../fonts/A/adobe-arabic-bold-italic-1.woff2") format("woff2"),
+    url("../fonts/A/adobe-arabic-bold-italic-1.woff") format("woff"),
+    url("../fonts/A/adobe-arabic-bold-italic-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Adobe Arabic";
+  src:
+    url("../fonts/A/adobe-arabic-italic-1.woff2") format("woff2"),
+    url("../fonts/A/adobe-arabic-italic-1.woff") format("woff"),
+    url("../fonts/A/adobe-arabic-italic-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Adobe Arabic";
+  src:
+    url("../fonts/A/adobe-arabic-regular-1.woff2") format("woff2"),
+    url("../fonts/A/adobe-arabic-regular-1.woff") format("woff"),
+    url("../fonts/A/adobe-arabic-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ahmed LT Outline";
+  src:
+    url("../fonts/A/ahmed-lt-outline-regular-1.woff2") format("woff2"),
+    url("../fonts/A/ahmed-lt-outline-regular-1.woff") format("woff"),
+    url("../fonts/A/ahmed-lt-outline-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ahmed LT";
+  src:
+    url("../fonts/A/ahmed-lt-regular-1.woff2") format("woff2"),
+    url("../fonts/A/ahmed-lt-regular-1.woff") format("woff"),
+    url("../fonts/A/ahmed-lt-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ahmed";
+  src:
+    url("../fonts/A/ahmed-regular-1.woff2") format("woff2"),
+    url("../fonts/A/ahmed-regular-1.woff") format("woff"),
+    url("../fonts/A/ahmed-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Akram Unicode";
+  src:
+    url("../fonts/A/akram-unicode-regular-1.woff2") format("woff2"),
+    url("../fonts/A/akram-unicode-regular-1.woff") format("woff"),
+    url("../fonts/A/akram-unicode-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Aleem Urdu Unicode";
+  src:
+    url("../fonts/A/aleem-urdu-unicode-regular-1.woff2") format("woff2"),
+    url("../fonts/A/aleem-urdu-unicode-regular-1.woff") format("woff"),
+    url("../fonts/A/aleem-urdu-unicode-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlFars 1 Arshia";
+  src:
+    url("../fonts/A/alfars-1-arshia-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alfars-1-arshia-regular-1.woff") format("woff"),
+    url("../fonts/A/alfars-1-arshia-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlFars 10 Badriya";
+  src:
+    url("../fonts/A/alfars-10-badriya-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alfars-10-badriya-regular-1.woff") format("woff"),
+    url("../fonts/A/alfars-10-badriya-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlFars 11 Elham";
+  src:
+    url("../fonts/A/alfars-11-elham-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alfars-11-elham-regular-1.woff") format("woff"),
+    url("../fonts/A/alfars-11-elham-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlFars 12 Elm";
+  src:
+    url("../fonts/A/alfars-12-elm-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alfars-12-elm-regular-1.woff") format("woff"),
+    url("../fonts/A/alfars-12-elm-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlFars 13 Elm Border";
+  src:
+    url("../fonts/A/alfars-13-elm-border-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alfars-13-elm-border-regular-1.woff") format("woff"),
+    url("../fonts/A/alfars-13-elm-border-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlFars 14 Fantezy";
+  src:
+    url("../fonts/A/alfars-14-fantezy-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alfars-14-fantezy-regular-1.woff") format("woff"),
+    url("../fonts/A/alfars-14-fantezy-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlFars 15 Farnaz";
+  src:
+    url("../fonts/A/alfars-15-farnaz-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alfars-15-farnaz-regular-1.woff") format("woff"),
+    url("../fonts/A/alfars-15-farnaz-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlFars 17 Jadid";
+  src:
+    url("../fonts/A/alfars-17-jadid-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alfars-17-jadid-regular-1.woff") format("woff"),
+    url("../fonts/A/alfars-17-jadid-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlFars 18 Aban";
+  src:
+    url("../fonts/A/alfars-18-aban-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alfars-18-aban-regular-1.woff") format("woff"),
+    url("../fonts/A/alfars-18-aban-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlFars 19 Abshar";
+  src:
+    url("../fonts/A/alfars-19-abshar-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alfars-19-abshar-regular-1.woff") format("woff"),
+    url("../fonts/A/alfars-19-abshar-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlFars 2 Kamran Outline";
+  src:
+    url("../fonts/A/alfars-2-kamran-outline-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alfars-2-kamran-outline-regular-1.woff") format("woff"),
+    url("../fonts/A/alfars-2-kamran-outline-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlFars 20 Adib";
+  src:
+    url("../fonts/A/alfars-20-adib-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alfars-20-adib-regular-1.woff") format("woff"),
+    url("../fonts/A/alfars-20-adib-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlFars 21 Chashemeh";
+  src:
+    url("../fonts/A/alfars-21-chashemeh-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alfars-21-chashemeh-regular-1.woff") format("woff"),
+    url("../fonts/A/alfars-21-chashemeh-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlFars 22 Chinies";
+  src:
+    url("../fonts/A/alfars-22-chinies-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alfars-22-chinies-regular-1.woff") format("woff"),
+    url("../fonts/A/alfars-22-chinies-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlFars 23 Ahmed";
+  src:
+    url("../fonts/A/alfars-23-ahmed-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alfars-23-ahmed-regular-1.woff") format("woff"),
+    url("../fonts/A/alfars-23-ahmed-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlFars 24 Ahram";
+  src:
+    url("../fonts/A/alfars-24-ahram-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alfars-24-ahram-regular-1.woff") format("woff"),
+    url("../fonts/A/alfars-24-ahram-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlFars 3 Esfahan Bold";
+  src:
+    url("../fonts/A/alfars-3-esfahan-bold-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alfars-3-esfahan-bold-regular-1.woff") format("woff"),
+    url("../fonts/A/alfars-3-esfahan-bold-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlFars 4 Kodak Outline";
+  src:
+    url("../fonts/A/alfars-4-kodak-outline-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alfars-4-kodak-outline-regular-1.woff") format("woff"),
+    url("../fonts/A/alfars-4-kodak-outline-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlFars 6 Kamran Bold";
+  src:
+    url("../fonts/A/alfars-6-kamran-bold-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alfars-6-kamran-bold-regular-1.woff") format("woff"),
+    url("../fonts/A/alfars-6-kamran-bold-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlFars 7 Kodak Bold";
+  src:
+    url("../fonts/A/alfars-7-kodak-bold-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alfars-7-kodak-bold-regular-1.woff") format("woff"),
+    url("../fonts/A/alfars-7-kodak-bold-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlFars 8 Asmaan";
+  src:
+    url("../fonts/A/alfars-8-asmaan-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alfars-8-asmaan-regular-1.woff") format("woff"),
+    url("../fonts/A/alfars-8-asmaan-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlFars 9 Badr";
+  src:
+    url("../fonts/A/alfars-9-badr-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alfars-9-badr-regular-1.woff") format("woff"),
+    url("../fonts/A/alfars-9-badr-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlKatib";
+  src:
+    url("../fonts/A/alkatib-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alkatib-regular-1.woff") format("woff"),
+    url("../fonts/A/alkatib-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Abuzar";
+  src:
+    url("../fonts/A/alqalam-abuzar-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-abuzar-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-abuzar-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Amjad Alvi";
+  src:
+    url("../fonts/A/alqalam-amjad-alvi-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-amjad-alvi-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-amjad-alvi-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Fakhar Naveed";
+  src:
+    url("../fonts/A/alqalam-fakhar-naveed-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-fakhar-naveed-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-fakhar-naveed-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Farhan";
+  src:
+    url("../fonts/A/alqalam-farhan-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-farhan-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-farhan-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Fateh";
+  src:
+    url("../fonts/A/alqalam-fateh-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-fateh-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-fateh-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Fawad Bold";
+  src:
+    url("../fonts/A/alqalam-fawad-bold-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-fawad-bold-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-fawad-bold-regular-1.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Fawad Light";
+  src:
+    url("../fonts/A/alqalam-fawad-light-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-fawad-light-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-fawad-light-regular-1.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Ferdaos 1";
+  src:
+    url("../fonts/A/alqalam-ferdaos-1-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-ferdaos-1-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-ferdaos-1-regular-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Hassan";
+  src:
+    url("../fonts/A/alqalam-hassan-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-hassan-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-hassan-regular-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Irtaza Hassan";
+  src:
+    url("../fonts/A/alqalam-irtaza-hassan-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-irtaza-hassan-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-irtaza-hassan-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Irzan";
+  src:
+    url("../fonts/A/alqalam-irzan-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-irzan-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-irzan-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Ishtiaq";
+  src:
+    url("../fonts/A/alqalam-ishtiaq-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-ishtiaq-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-ishtiaq-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Jaan-e-Ishtiaq";
+  src:
+    url("../fonts/A/alqalam-jaan-e-ishtiaq-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-jaan-e-ishtiaq-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-jaan-e-ishtiaq-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Juveria Kufi";
+  src:
+    url("../fonts/A/alqalam-juveria-kufi-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-juveria-kufi-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-juveria-kufi-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Kaman";
+  src:
+    url("../fonts/A/alqalam-kaman-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-kaman-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-kaman-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Kashif Outline";
+  src:
+    url("../fonts/A/alqalam-kashif-outline-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-kashif-outline-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-kashif-outline-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Khalid Maqbool";
+  src:
+    url("../fonts/A/alqalam-khalid-maqbool-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-khalid-maqbool-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-khalid-maqbool-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Khat-e-Kamal";
+  src:
+    url("../fonts/A/alqalam-khat-e-kamal-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-khat-e-kamal-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-khat-e-kamal-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Khat-e-Qirtas";
+  src:
+    url("../fonts/A/alqalam-khat-e-qirtas-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-khat-e-qirtas-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-khat-e-qirtas-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Khawar";
+  src:
+    url("../fonts/A/alqalam-khawar-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-khawar-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-khawar-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Makki";
+  src:
+    url("../fonts/A/alqalam-makki-regular-2.woff2") format("woff2"),
+    url("../fonts/A/alqalam-makki-regular-2.woff") format("woff"),
+    url("../fonts/A/alqalam-makki-regular-2.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Mehfil";
+  src:
+    url("../fonts/A/alqalam-mehfil-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-mehfil-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-mehfil-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Mehwish Ali";
+  src:
+    url("../fonts/A/alqalam-mehwish-ali-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-mehwish-ali-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-mehwish-ali-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bombay Black Unicode";
+  src:
+    url("../fonts/A/alqalam-mohib-alvi-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-mohib-alvi-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-mohib-alvi-regular-1.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Mujeeb";
+  src:
+    url("../fonts/A/alqalam-mujeeb-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-mujeeb-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-mujeeb-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Nabeel";
+  src:
+    url("../fonts/A/alqalam-nabeel-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-nabeel-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-nabeel-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Naqsh";
+  src:
+    url("../fonts/A/alqalam-naqsh-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-naqsh-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-naqsh-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Rehan";
+  src:
+    url("../fonts/A/alqalam-rehan-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-rehan-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-rehan-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Sadaf";
+  src:
+    url("../fonts/A/alqalam-sadaf-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-sadaf-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-sadaf-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Al Qalam ShahJahan";
+  src:
+    url("../fonts/A/alqalam-shahjahan-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-shahjahan-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-shahjahan-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Shakir";
+  src:
+    url("../fonts/A/alqalam-shakir-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-shakir-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-shakir-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Shamil";
+  src:
+    url("../fonts/A/alqalam-shamil-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-shamil-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-shamil-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Shamshad";
+  src:
+    url("../fonts/A/alqalam-shamshad-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-shamshad-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-shamshad-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Shazil";
+  src:
+    url("../fonts/A/alqalam-shazil-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-shazil-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-shazil-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Shekastah";
+  src:
+    url("../fonts/A/alqalam-shekastah-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-shekastah-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-shekastah-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Tafseer";
+  src:
+    url("../fonts/A/alqalam-tafseer-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-tafseer-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-tafseer-regular-1.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Tahir";
+  src:
+    url("../fonts/A/alqalam-tahir-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-tahir-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-tahir-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Tehreeri";
+  src:
+    url("../fonts/A/alqalam-tehreeri-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-tehreeri-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-tehreeri-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlQalam Zeeshan";
+  src:
+    url("../fonts/A/alqalam-zeeshan-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alqalam-zeeshan-regular-1.woff") format("woff"),
+    url("../fonts/A/alqalam-zeeshan-regular-1.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alvi Lahori Nastaleeq";
+  src:
+    url("../fonts/A/alvi-lahori-nastaleeq-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alvi-lahori-nastaleeq-regular-1.woff") format("woff"),
+    url("../fonts/A/alvi-lahori-nastaleeq-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Amer LT";
+  src:
+    url("../fonts/A/amer-lt-regular-1.woff2") format("woff2"),
+    url("../fonts/A/amer-lt-regular-1.woff") format("woff"),
+    url("../fonts/A/amer-lt-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Anwar";
+  src:
+    url("../fonts/A/anwar-regular-1.woff2") format("woff2"),
+    url("../fonts/A/anwar-regular-1.woff") format("woff"),
+    url("../fonts/A/anwar-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Arial";
+  src:
+    url("../fonts/A/arial-bold-italic-1.woff2") format("woff2"),
+    url("../fonts/A/arial-bold-italic-1.woff") format("woff"),
+    url("../fonts/A/arial-bold-italic-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Arif";
+  src:
+    url("../fonts/A/arif-regular-1.woff2") format("woff2"),
+    url("../fonts/A/arif-regular-1.woff") format("woff"),
+    url("../fonts/A/arif-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Asad";
+  src:
+    url("../fonts/A/asad-regular-1.woff2") format("woff2"),
+    url("../fonts/A/asad-regular-1.woff") format("woff"),
+    url("../fonts/A/asad-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Aseer Unicode";
+  src:
+    url("../fonts/A/aseer-unicode-regular-1.woff2") format("woff2"),
+    url("../fonts/A/aseer-unicode-regular-1.woff") format("woff"),
+    url("../fonts/A/aseer-unicode-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Aslam";
+  src:
+    url("../fonts/A/aslam-regular-1.woff2") format("woff2"),
+    url("../fonts/A/aslam-regular-1.woff") format("woff"),
+    url("../fonts/A/aslam-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Aswad Unicode";
+  src:
+    url("../fonts/A/aswad-unicode-regular-1.woff2") format("woff2"),
+    url("../fonts/A/aswad-unicode-regular-1.woff") format("woff"),
+    url("../fonts/A/aswad-unicode-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Attari Kofi Manqash";
+  src:
+    url("../fonts/A/attari-kofi-manqash-regular-1.woff2") format("woff2"),
+    url("../fonts/A/attari-kofi-manqash-regular-1.woff") format("woff"),
+    url("../fonts/A/attari-kofi-manqash-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Attari Salees";
+  src:
+    url("../fonts/A/attari-salees-regular-1.woff2") format("woff2"),
+    url("../fonts/A/attari-salees-regular-1.woff") format("woff"),
+    url("../fonts/A/attari-salees-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Attari Sulus";
+  src:
+    url("../fonts/A/attari-sulus-regular-1.woff2") format("woff2"),
+    url("../fonts/A/attari-sulus-regular-1.woff") format("woff"),
+    url("../fonts/A/attari-sulus-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

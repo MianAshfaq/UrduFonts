@@ -1,0 +1,178 @@
+{
+  "sourceCount": 296,
+  "processed": 253,
+  "failed": [
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\arial-unicode-ms-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\bold-italic-art-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\courier-new-bold-italic-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\decotype-naskh-extensions-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\decotype-naskh-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\decotype-naskh-special-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\decotype-naskh-swashes-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\decotype-naskh-variants-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\decotype-thuluth-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\diwani-bent-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\diwani-letter-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\diwani-outline-shaded-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\diwani-simple-outline-2-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\diwani-simple-outline-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\diwani-simple-striped-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\farsi-simple-bold-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\farsi-simple-outline-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\italic-outline-art-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\kufi-extended-outline-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\kufi-outline-shaded-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\led-italic-font-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\microsoft-uighur-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\old-antic-decorative-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\old-antic-outline-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\old-antic-outline-shaded-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\pt-bold-arch-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\pt-bold-broken-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\pt-bold-dusky-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\pt-bold-heading-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\pt-bold-mirror-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\pt-bold-stars-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\pt-separated-baloon-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\pt-simple-bold-ruled-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\sakkal-majalla-bold-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\sakkal-majalla-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\segoe-ui-bold-italic-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\segoe-ui-italic-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\simple-bold-jut-out-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\simple-indust-outline-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\simple-indust-shaded-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\simple-outline-pat-regular-1 (1).ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\simple-outline-pat-regular-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    },
+    {
+      "file": "C:\\Users\\Muhammad Ashfaq\\Desktop\\Urdu Fonts\\times-new-roman-bold-italic-1.ttf",
+      "error": "Not a TrueType or OpenType font (bad sfntVersion)"
+    }
+  ]
+}

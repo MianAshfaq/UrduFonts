@@ -1,0 +1,10 @@
+@font-face {
+  font-family: "AlQalam Makki";
+  src:
+    url("../fonts/A/alqalam-makki-regular-2.woff2") format("woff2"),
+    url("../fonts/A/alqalam-makki-regular-2.woff") format("woff"),
+    url("../fonts/A/alqalam-makki-regular-2.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

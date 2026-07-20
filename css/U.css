@@ -1,0 +1,76 @@
+@font-face {
+  font-family: "Unwan Unicode";
+  src:
+    url("../fonts/U/unwan-unicode-regular-1.woff2") format("woff2"),
+    url("../fonts/U/unwan-unicode-regular-1.woff") format("woff"),
+    url("../fonts/U/unwan-unicode-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Urdu Najd";
+  src:
+    url("../fonts/U/urdu-najd-regular-1.woff2") format("woff2"),
+    url("../fonts/U/urdu-najd-regular-1.woff") format("woff"),
+    url("../fonts/U/urdu-najd-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Urdu Naskh Asiatype";
+  src:
+    url("../fonts/U/urdu-naskh-asiatype-regular-1.woff2") format("woff2"),
+    url("../fonts/U/urdu-naskh-asiatype-regular-1.woff") format("woff"),
+    url("../fonts/U/urdu-naskh-asiatype-regular-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Urdu Naskh Unicode";
+  src:
+    url("../fonts/U/urdu-naskh-unicode-regular-1.woff2") format("woff2"),
+    url("../fonts/U/urdu-naskh-unicode-regular-1.woff") format("woff"),
+    url("../fonts/U/urdu-naskh-unicode-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Urdu Tehreer";
+  src:
+    url("../fonts/U/urdu-tehreer-regular-1.woff2") format("woff2"),
+    url("../fonts/U/urdu-tehreer-regular-1.woff") format("woff"),
+    url("../fonts/U/urdu-tehreer-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Uthman Taha Naskh";
+  src:
+    url("../fonts/U/uthman-taha-naskh-bold-1.woff2") format("woff2"),
+    url("../fonts/U/uthman-taha-naskh-bold-1.woff") format("woff"),
+    url("../fonts/U/uthman-taha-naskh-bold-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Uthman Taha Naskh";
+  src:
+    url("../fonts/U/uthman-taha-naskh-regular-1.woff2") format("woff2"),
+    url("../fonts/U/uthman-taha-naskh-regular-1.woff") format("woff"),
+    url("../fonts/U/uthman-taha-naskh-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

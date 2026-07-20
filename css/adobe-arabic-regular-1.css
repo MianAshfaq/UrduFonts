@@ -1,0 +1,10 @@
+@font-face {
+  font-family: "Adobe Arabic";
+  src:
+    url("../fonts/A/adobe-arabic-regular-1.woff2") format("woff2"),
+    url("../fonts/A/adobe-arabic-regular-1.woff") format("woff"),
+    url("../fonts/A/adobe-arabic-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

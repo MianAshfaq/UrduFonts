@@ -1,0 +1,87 @@
+@font-face {
+  font-family: "Kafeel Unicode";
+  src:
+    url("../fonts/K/kafeel-unicode-regular-1.woff2") format("woff2"),
+    url("../fonts/K/kafeel-unicode-regular-1.woff") format("woff"),
+    url("../fonts/K/kafeel-unicode-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Kalam Unicode";
+  src:
+    url("../fonts/K/kalam-unicode-regular-1.woff2") format("woff2"),
+    url("../fonts/K/kalam-unicode-regular-1.woff") format("woff"),
+    url("../fonts/K/kalam-unicode-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Kaneez";
+  src:
+    url("../fonts/K/kaneez-regular-1.woff2") format("woff2"),
+    url("../fonts/K/kaneez-regular-1.woff") format("woff"),
+    url("../fonts/K/kaneez-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Kinza";
+  src:
+    url("../fonts/K/kinza-regular-1.woff2") format("woff2"),
+    url("../fonts/K/kinza-regular-1.woff") format("woff"),
+    url("../fonts/K/kinza-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Kufi Extended Outline";
+  src:
+    url("../fonts/K/kufi-extended-outline-regular-1-1.woff2") format("woff2"),
+    url("../fonts/K/kufi-extended-outline-regular-1-1.woff") format("woff"),
+    url("../fonts/K/kufi-extended-outline-regular-1-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Kufi Extended Outline";
+  src:
+    url("../fonts/K/kufi-extended-outline-regular-1-2.woff2") format("woff2"),
+    url("../fonts/K/kufi-extended-outline-regular-1-2.woff") format("woff"),
+    url("../fonts/K/kufi-extended-outline-regular-1-2.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Kufi Outline Shaded";
+  src:
+    url("../fonts/K/kufi-outline-shaded-regular-1-1.woff2") format("woff2"),
+    url("../fonts/K/kufi-outline-shaded-regular-1-1.woff") format("woff"),
+    url("../fonts/K/kufi-outline-shaded-regular-1-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Kumail";
+  src:
+    url("../fonts/K/kumail-regular-1.woff2") format("woff2"),
+    url("../fonts/K/kumail-regular-1.woff") format("woff"),
+    url("../fonts/K/kumail-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

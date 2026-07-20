@@ -1,0 +1,120 @@
+@font-face {
+  font-family: "Tafseer";
+  src:
+    url("../fonts/T/tafseer-regular-1.woff2") format("woff2"),
+    url("../fonts/T/tafseer-regular-1.woff") format("woff"),
+    url("../fonts/T/tafseer-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tahoma";
+  src:
+    url("../fonts/T/tahoma-bold-1.woff2") format("woff2"),
+    url("../fonts/T/tahoma-bold-1.woff") format("woff"),
+    url("../fonts/T/tahoma-bold-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tahoma";
+  src:
+    url("../fonts/T/tahoma-regular-1-1.woff2") format("woff2"),
+    url("../fonts/T/tahoma-regular-1-1.woff") format("woff"),
+    url("../fonts/T/tahoma-regular-1-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tahoma";
+  src:
+    url("../fonts/T/tahoma-regular-1.woff2") format("woff2"),
+    url("../fonts/T/tahoma-regular-1.woff") format("woff"),
+    url("../fonts/T/tahoma-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Talat Unicode";
+  src:
+    url("../fonts/T/talat-unicode-regular-1.woff2") format("woff2"),
+    url("../fonts/T/talat-unicode-regular-1.woff") format("woff"),
+    url("../fonts/T/talat-unicode-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Times New Roman";
+  src:
+    url("../fonts/T/times-new-roman-bold-1.woff2") format("woff2"),
+    url("../fonts/T/times-new-roman-bold-1.woff") format("woff"),
+    url("../fonts/T/times-new-roman-bold-1.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Times New Roman";
+  src:
+    url("../fonts/T/times-new-roman-italic-1-1.woff2") format("woff2"),
+    url("../fonts/T/times-new-roman-italic-1-1.woff") format("woff"),
+    url("../fonts/T/times-new-roman-italic-1-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Times New Roman";
+  src:
+    url("../fonts/T/times-new-roman-italic-1.woff2") format("woff2"),
+    url("../fonts/T/times-new-roman-italic-1.woff") format("woff"),
+    url("../fonts/T/times-new-roman-italic-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Times New Roman";
+  src:
+    url("../fonts/T/times-new-roman-regular-1.woff2") format("woff2"),
+    url("../fonts/T/times-new-roman-regular-1.woff") format("woff"),
+    url("../fonts/T/times-new-roman-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ToyorAljanah Fat";
+  src:
+    url("../fonts/T/toyoraljanah-fat-regular-1.woff2") format("woff2"),
+    url("../fonts/T/toyoraljanah-fat-regular-1.woff") format("woff"),
+    url("../fonts/T/toyoraljanah-fat-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Trad Arabic Bold Unicode";
+  src:
+    url("../fonts/T/trad-arabic-bold-unicode-regular-1.woff2") format("woff2"),
+    url("../fonts/T/trad-arabic-bold-unicode-regular-1.woff") format("woff"),
+    url("../fonts/T/trad-arabic-bold-unicode-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

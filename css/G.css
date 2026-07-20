@@ -1,0 +1,98 @@
+@font-face {
+  font-family: "Gandhara Suls";
+  src:
+    url("../fonts/G/gandhara-suls-regular-1.woff2") format("woff2"),
+    url("../fonts/G/gandhara-suls-regular-1.woff") format("woff"),
+    url("../fonts/G/gandhara-suls-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GE East Urdu";
+  src:
+    url("../fonts/G/ge-east-urdu-regular-1.woff2") format("woff2"),
+    url("../fonts/G/ge-east-urdu-regular-1.woff") format("woff"),
+    url("../fonts/G/ge-east-urdu-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GE Flow Bold Urdu";
+  src:
+    url("../fonts/G/ge-flow-bold-urdu-regular-1.woff2") format("woff2"),
+    url("../fonts/G/ge-flow-bold-urdu-regular-1.woff") format("woff"),
+    url("../fonts/G/ge-flow-bold-urdu-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GE Hili Book Urdu";
+  src:
+    url("../fonts/G/ge-hili-book-urdu-regular-1.woff2") format("woff2"),
+    url("../fonts/G/ge-hili-book-urdu-regular-1.woff") format("woff"),
+    url("../fonts/G/ge-hili-book-urdu-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ghalib Unicode";
+  src:
+    url("../fonts/G/ghalib-unicode-regular-1.woff2") format("woff2"),
+    url("../fonts/G/ghalib-unicode-regular-1.woff") format("woff"),
+    url("../fonts/G/ghalib-unicode-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GIST Ghalib";
+  src:
+    url("../fonts/G/gist-ghalib-regular-1.woff2") format("woff2"),
+    url("../fonts/G/gist-ghalib-regular-1.woff") format("woff"),
+    url("../fonts/G/gist-ghalib-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GIST Nabeel";
+  src:
+    url("../fonts/G/gist-nabeel-regular-1.woff2") format("woff2"),
+    url("../fonts/G/gist-nabeel-regular-1.woff") format("woff"),
+    url("../fonts/G/gist-nabeel-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GlobalScience";
+  src:
+    url("../fonts/G/globalscience-regular-1.woff2") format("woff2"),
+    url("../fonts/G/globalscience-regular-1.woff") format("woff"),
+    url("../fonts/G/globalscience-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Goher Urdu Unicode";
+  src:
+    url("../fonts/G/goher-urdu-unicode-regular-1.woff2") format("woff2"),
+    url("../fonts/G/goher-urdu-unicode-regular-1.woff") format("woff"),
+    url("../fonts/G/goher-urdu-unicode-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

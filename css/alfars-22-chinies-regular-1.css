@@ -1,0 +1,10 @@
+@font-face {
+  font-family: "AlFars 22 Chinies";
+  src:
+    url("../fonts/A/alfars-22-chinies-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alfars-22-chinies-regular-1.woff") format("woff"),
+    url("../fonts/A/alfars-22-chinies-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

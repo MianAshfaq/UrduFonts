@@ -1,0 +1,10 @@
+@font-face {
+  font-family: "Alvi Lahori Nastaleeq";
+  src:
+    url("../fonts/A/alvi-lahori-nastaleeq-regular-1.woff2") format("woff2"),
+    url("../fonts/A/alvi-lahori-nastaleeq-regular-1.woff") format("woff"),
+    url("../fonts/A/alvi-lahori-nastaleeq-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

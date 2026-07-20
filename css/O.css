@@ -1,0 +1,32 @@
+@font-face {
+  font-family: "Old Antic Bold";
+  src:
+    url("../fonts/O/old-antic-bold-regular-1-1.woff2") format("woff2"),
+    url("../fonts/O/old-antic-bold-regular-1-1.woff") format("woff"),
+    url("../fonts/O/old-antic-bold-regular-1-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Old Antic Bold";
+  src:
+    url("../fonts/O/old-antic-bold-regular-1.woff2") format("woff2"),
+    url("../fonts/O/old-antic-bold-regular-1.woff") format("woff"),
+    url("../fonts/O/old-antic-bold-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Old Antic Outline Shaded";
+  src:
+    url("../fonts/O/old-antic-outline-shaded-regular-1-1.woff2") format("woff2"),
+    url("../fonts/O/old-antic-outline-shaded-regular-1-1.woff") format("woff"),
+    url("../fonts/O/old-antic-outline-shaded-regular-1-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

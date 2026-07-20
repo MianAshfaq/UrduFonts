@@ -1,0 +1,21 @@
+@font-face {
+  font-family: "Rehan";
+  src:
+    url("../fonts/R/rehan-regular-1.woff2") format("woff2"),
+    url("../fonts/R/rehan-regular-1.woff") format("woff"),
+    url("../fonts/R/rehan-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Riwaj";
+  src:
+    url("../fonts/R/riwaj-regular-1.woff2") format("woff2"),
+    url("../fonts/R/riwaj-regular-1.woff") format("woff"),
+    url("../fonts/R/riwaj-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

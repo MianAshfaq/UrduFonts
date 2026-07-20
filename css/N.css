@@ -1,0 +1,98 @@
+@font-face {
+  font-family: "Nafees Naskh";
+  src:
+    url("../fonts/N/nafees-naskh-regular-1.woff2") format("woff2"),
+    url("../fonts/N/nafees-naskh-regular-1.woff") format("woff"),
+    url("../fonts/N/nafees-naskh-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nafees Riqa";
+  src:
+    url("../fonts/N/nafees-riqa-regular-1.woff2") format("woff2"),
+    url("../fonts/N/nafees-riqa-regular-1.woff") format("woff"),
+    url("../fonts/N/nafees-riqa-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nafees Tahreer Naskh";
+  src:
+    url("../fonts/N/nafees-tahreer-naskh-regular-1.woff2") format("woff2"),
+    url("../fonts/N/nafees-tahreer-naskh-regular-1.woff") format("woff"),
+    url("../fonts/N/nafees-tahreer-naskh-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Naqsh";
+  src:
+    url("../fonts/N/naqsh-regular-1.woff2") format("woff2"),
+    url("../fonts/N/naqsh-regular-1.woff") format("woff"),
+    url("../fonts/N/naqsh-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Naskh Unicode";
+  src:
+    url("../fonts/N/naskh-unicode-regular-1.woff2") format("woff2"),
+    url("../fonts/N/naskh-unicode-regular-1.woff") format("woff"),
+    url("../fonts/N/naskh-unicode-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nastaleeq Like";
+  src:
+    url("../fonts/N/nastaleeq-like-regular-1.woff2") format("woff2"),
+    url("../fonts/N/nastaleeq-like-regular-1.woff") format("woff"),
+    url("../fonts/N/nastaleeq-like-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nazanin LT Light";
+  src:
+    url("../fonts/N/nazanin-lt-light-regular-1.woff2") format("woff2"),
+    url("../fonts/N/nazanin-lt-light-regular-1.woff") format("woff"),
+    url("../fonts/N/nazanin-lt-light-regular-1.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nazia Bold";
+  src:
+    url("../fonts/N/nazia-bold-regular-1.woff2") format("woff2"),
+    url("../fonts/N/nazia-bold-regular-1.woff") format("woff"),
+    url("../fonts/N/nazia-bold-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nihal";
+  src:
+    url("../fonts/N/nihal-regular-1.woff2") format("woff2"),
+    url("../fonts/N/nihal-regular-1.woff") format("woff"),
+    url("../fonts/N/nihal-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

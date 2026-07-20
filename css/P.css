@@ -1,0 +1,142 @@
+@font-face {
+  font-family: "Pak Lotus";
+  src:
+    url("../fonts/P/pak-lotus-regular-1.woff2") format("woff2"),
+    url("../fonts/P/pak-lotus-regular-1.woff") format("woff"),
+    url("../fonts/P/pak-lotus-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pak Nastaleeq";
+  src:
+    url("../fonts/P/pak-nastaleeq-regular-1.woff2") format("woff2"),
+    url("../fonts/P/pak-nastaleeq-regular-1.woff") format("woff"),
+    url("../fonts/P/pak-nastaleeq-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PakType Naskh Basic Urdu";
+  src:
+    url("../fonts/P/paktype-naskh-basic-urdu-regular-1.woff2") format("woff2"),
+    url("../fonts/P/paktype-naskh-basic-urdu-regular-1.woff") format("woff"),
+    url("../fonts/P/paktype-naskh-basic-urdu-regular-1.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PakType Tehreer";
+  src:
+    url("../fonts/P/paktype-tehreer-regular-1-1.woff2") format("woff2"),
+    url("../fonts/P/paktype-tehreer-regular-1-1.woff") format("woff"),
+    url("../fonts/P/paktype-tehreer-regular-1-1.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PakType Tehreer";
+  src:
+    url("../fonts/P/paktype-tehreer-regular-1.woff2") format("woff2"),
+    url("../fonts/P/paktype-tehreer-regular-1.woff") format("woff"),
+    url("../fonts/P/paktype-tehreer-regular-1.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Parvez";
+  src:
+    url("../fonts/P/parvez-regular-1.woff2") format("woff2"),
+    url("../fonts/P/parvez-regular-1.woff") format("woff"),
+    url("../fonts/P/parvez-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PT Bold Arch";
+  src:
+    url("../fonts/P/pt-bold-arch-regular-1-1.woff2") format("woff2"),
+    url("../fonts/P/pt-bold-arch-regular-1-1.woff") format("woff"),
+    url("../fonts/P/pt-bold-arch-regular-1-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PT Bold Dusky";
+  src:
+    url("../fonts/P/pt-bold-dusky-regular-1-1.woff2") format("woff2"),
+    url("../fonts/P/pt-bold-dusky-regular-1-1.woff") format("woff"),
+    url("../fonts/P/pt-bold-dusky-regular-1-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PT Bold Heading";
+  src:
+    url("../fonts/P/pt-bold-heading-regular-1-1.woff2") format("woff2"),
+    url("../fonts/P/pt-bold-heading-regular-1-1.woff") format("woff"),
+    url("../fonts/P/pt-bold-heading-regular-1-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PT Bold Mirror";
+  src:
+    url("../fonts/P/pt-bold-mirror-regular-1-1.woff2") format("woff2"),
+    url("../fonts/P/pt-bold-mirror-regular-1-1.woff") format("woff"),
+    url("../fonts/P/pt-bold-mirror-regular-1-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PT Bold Stars";
+  src:
+    url("../fonts/P/pt-bold-stars-regular-1-1.woff2") format("woff2"),
+    url("../fonts/P/pt-bold-stars-regular-1-1.woff") format("woff"),
+    url("../fonts/P/pt-bold-stars-regular-1-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PT Separated Baloon";
+  src:
+    url("../fonts/P/pt-separated-baloon-regular-1-1.woff2") format("woff2"),
+    url("../fonts/P/pt-separated-baloon-regular-1-1.woff") format("woff"),
+    url("../fonts/P/pt-separated-baloon-regular-1-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pushto Unicode";
+  src:
+    url("../fonts/P/pushto-unicode-regular-1.woff2") format("woff2"),
+    url("../fonts/P/pushto-unicode-regular-1.woff") format("woff"),
+    url("../fonts/P/pushto-unicode-regular-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
