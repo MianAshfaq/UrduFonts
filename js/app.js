@@ -12,6 +12,7 @@
   const alphabet = document.querySelector("#alphabet");
   const toast = document.querySelector("#toast");
   const loadedCss = new Set();
+  const cssPromises = new Map();
   let toastTimer;
 
   const baseUrl = new URL("./", window.location.href);
@@ -43,12 +44,47 @@
   }
 
   function loadFontCss(font) {
-    if (loadedCss.has(font.css)) return;
+    if (cssPromises.has(font.css)) return cssPromises.get(font.css);
     const link = document.createElement("link");
     link.rel = "stylesheet";
     link.href = font.css;
-    document.head.append(link);
-    loadedCss.add(font.css);
+    const promise = new Promise((resolve) => {
+      link.addEventListener("load", resolve, { once: true });
+      link.addEventListener("error", resolve, { once: true });
+      document.head.append(link);
+      loadedCss.add(font.css);
+    });
+    cssPromises.set(font.css, promise);
+    return promise;
+  }
+
+  function startHeroShowcase(fonts) {
+    const preview = document.querySelector("#hero-font-preview");
+    const label = document.querySelector("#specimen-font-name");
+    if (!preview || !label || !fonts.length) return;
+    const jameel = fonts.find((font) => font.slug === "jameel-noori-nastaleeq-regular-1");
+    const lightweight = fonts.filter((font) => font !== jameel && font.size < 1_500_000);
+    const showcase = [jameel, ...lightweight].filter(Boolean);
+    let index = 0;
+
+    const display = async (font, animate = true) => {
+      if (animate) preview.classList.add("changing");
+      await loadFontCss(font);
+      window.setTimeout(() => {
+        preview.style.fontFamily = JSON.stringify(font.family);
+        label.textContent = font.name;
+        preview.classList.remove("changing");
+      }, animate ? 180 : 0);
+    };
+
+    display(showcase[0], false);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || showcase.length < 2) return;
+    loadFontCss(showcase[1]);
+    window.setInterval(() => {
+      index = (index + 1) % showcase.length;
+      display(showcase[index]);
+      loadFontCss(showcase[(index + 1) % showcase.length]);
+    }, 1450);
   }
 
   const observer = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
@@ -163,6 +199,7 @@
       state.fonts = fonts;
       state.filtered = fonts;
       document.querySelector("#hero-count").textContent = fonts.length.toLocaleString();
+      startHeroShowcase(fonts);
       buildAlphabet();
       applyFilters();
       grid.setAttribute("aria-busy", "false");

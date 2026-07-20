@@ -1,6 +1,6 @@
 # UrduFonts
 
-A searchable, GitHub Pages-hosted Urdu font library and lightweight font CDN. The site lets designers, publishers, and Blogger users preview fonts in the browser, copy ready-to-use snippets, and download web-ready font files without installing them locally.
+A searchable, GitHub Pages-hosted Urdu font library and lightweight font CDN. The site lets designers, publishers, developers, and application creators preview fonts in the browser, copy ready-to-use snippets, and download web-ready font files without installing them locally.
 
 **Live library:** <https://mianashfaq.github.io/UrduFonts/>
 
@@ -34,9 +34,13 @@ Individual stylesheets load WOFF2 first, with WOFF and TTF fallbacks.
 <link rel="stylesheet" href="https://mianashfaq.github.io/UrduFonts/css/all.css">
 ```
 
-`all.css` is convenient for experimentation but is intentionally large. For production sites and Blogger themes, use one-font stylesheets or an alphabetical stylesheet such as `css/J.css`.
+`all.css` is convenient for experimentation but is intentionally large. For production websites and applications, use one-font stylesheets or an alphabetical stylesheet such as `css/J.css`.
 
-## Blogger
+## Websites, platforms, and applications
+
+The library works with standard websites, CMS platforms, publishing systems, Blogger and WordPress themes, web applications, hybrid applications, and software that supports custom CSS or web-font files. Use the hosted CSS link for web projects, or download WOFF2, WOFF, or TTF for a platform that requires local application assets.
+
+### Blogger example
 
 1. Open **Theme → Edit HTML** in Blogger.
 2. Paste the chosen font's `<link>` immediately before `</head>`.

@@ -137,7 +137,7 @@ def font_page(font: dict[str, object]) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Preview and use {title} Urdu font in websites and Blogger.">
+  <meta name="description" content="Preview and use {title} Urdu font in websites, digital platforms, and software applications.">
   <title>{title} — UrduFonts</title>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../{font['css']}">
@@ -171,7 +171,7 @@ def font_page(font: dict[str, object]) -> str:
       </dl></article>
       <article class="info-panel ltr" dir="ltr"><h2>English specimen</h2><p class="english-specimen" style="font-family: {html.escape(json.dumps(str(font['family']), ensure_ascii=False))}">The quick brown fox jumps over the lazy dog.<br>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>0123456789</p></article>
     </section>
-    <section class="code-panel" dir="ltr"><h2>Blogger &amp; website setup</h2><p>Add this link inside your page <code>&lt;head&gt;</code>:</p><pre><code id="html-code"></code></pre><p>Then apply the font:</p><pre><code id="css-code"></code></pre></section>
+    <section class="code-panel" dir="ltr"><h2>Website &amp; application setup</h2><p>For a website, CMS, publishing platform, or web app, add this link inside the page <code>&lt;head&gt;</code>:</p><pre><code id="html-code"></code></pre><p>Then apply the font in your CSS. Software that supports custom web fonts can use the downloadable WOFF2, WOFF, or TTF files directly.</p><pre><code id="css-code"></code></pre></section>
     <section class="creator-credit" dir="ltr"><span class="credit-mark">♥</span><div><div class="eyebrow">WITH APPRECIATION</div><h2>Thank you to the people behind this typeface.</h2><p>We gratefully acknowledge <strong>{creator}</strong> for the skill, patience, and cultural care invested in creating and developing <strong>{title}</strong>. Their work helps Urdu remain expressive, beautiful, and accessible in the digital world.</p></div></section>
     <section class="license-note"><strong>Developer &amp; rights disclaimer:</strong> UrduFonts is an independent technical archive and does not claim authorship, ownership, endorsement, or affiliation with this font’s designer, developer, foundry, or rights holder. The font remains the intellectual work of its original creator(s). Embedded names are shown for attribution where available; missing metadata does not diminish anyone’s rights or contribution. Verify the original license before commercial use, modification, or redistribution. Rights holders may open a GitHub issue to request corrected credit or removal.</section>
   </main>
@@ -185,8 +185,30 @@ def font_page(font: dict[str, object]) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("source", type=Path, help="Directory containing TTF files")
+    parser.add_argument("source", nargs="?", type=Path, help="Directory containing TTF files")
+    parser.add_argument(
+        "--pages-only",
+        action="store_true",
+        help="Regenerate preview pages from the existing data/fonts.json",
+    )
     args = parser.parse_args()
+    if args.pages_only:
+        database = ROOT / "data" / "fonts.json"
+        if not database.is_file():
+            parser.error("data/fonts.json is required for --pages-only")
+        fonts = json.loads(database.read_text(encoding="utf-8"))
+        preview_dir = ROOT / "preview"
+        if preview_dir.exists():
+            shutil.rmtree(preview_dir)
+        preview_dir.mkdir(parents=True)
+        for item in fonts:
+            (preview_dir / f"{item['slug']}.html").write_text(
+                font_page(item), encoding="utf-8", newline="\n"
+            )
+        print(f"Regenerated {len(fonts)} preview pages")
+        return 0
+    if args.source is None:
+        parser.error("source is required unless --pages-only is used")
     source_dir = args.source.expanduser().resolve()
     sources = sorted(source_dir.rglob("*.ttf"), key=lambda p: p.name.casefold())
     if not sources:
