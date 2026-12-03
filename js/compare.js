@@ -24,6 +24,13 @@
   const artContext = artCanvas.getContext("2d");
   const artState = { image: null, objectUrl: "", x: 0.5, y: 0.55, alignment: "right", dragging: false };
   const artRatios = { portrait: [1200, 1500], square: [1200, 1200], landscape: [1600, 900] };
+  const artMotionFamilies = [
+    { id: "rise", name: "Rise into view" }, { id: "drop", name: "Drop into place" },
+    { id: "slide-left", name: "Slide from the left" }, { id: "slide-right", name: "Slide from the right" },
+    { id: "zoom-in", name: "Zoom forward" }, { id: "zoom-out", name: "Zoom back" },
+    { id: "bounce", name: "Soft bounce" }, { id: "swing", name: "Calligraphy swing" },
+    { id: "wave", name: "Wave the lines" }, { id: "pulse", name: "Glow pulse" }
+  ];
 
   function toast(message) {
     const node = $("#toast"); node.textContent = message; node.classList.add("show");
@@ -90,6 +97,16 @@
     fonts.forEach((font) => { const option = document.createElement("option"); option.value = font.slug; option.textContent = font.name; artOptions.append(option); });
     artSelect.replaceChildren(artOptions);
     artSelect.value = fonts.find((font) => font.slug === "fajer-noori-nastalique-regular-1")?.slug || headingFont.slug;
+    const motionSelect = $("#art-motion");
+    artMotionFamilies.forEach((family) => {
+      const group = document.createElement("optgroup"); group.label = family.name;
+      for (let variant = 1; variant <= 10; variant += 1) {
+        const option = document.createElement("option"); option.value = `${family.id}-${variant}`;
+        option.textContent = `${family.name} · ${String(variant).padStart(2, "0")}`; group.append(option);
+      }
+      motionSelect.append(group);
+    });
+    $("#art-motion-count").textContent = `${artMotionFamilies.length * 10} animation designs`;
     $("#art-size-output").value = `${$("#art-size").value}px`;
     $("#art-spacing-output").value = `${(Number($("#art-spacing").value) / 10).toFixed(1)}×`;
     const scene = params.get("scene") || saved.scene;
@@ -141,9 +158,29 @@
     const blockWidth = Math.min(maxWidth, Math.max(...widths, size) + width * 0.07);
     const blockHeight = Math.max(size, lines.length * lineHeight) + width * 0.05;
     const anchorX = artState.x * width;
-    const wobble = effect === "fire" ? Math.sin(frame * Math.PI / 4) * width * 0.007 : Math.sin(frame * Math.PI / 4) * width * 0.003;
-    const anchorY = artState.y * height + wobble;
+    const motionValue = $("#art-motion").value;
+    const motionFamily = artMotionFamilies.find((family) => motionValue.startsWith(`${family.id}-`));
+    const variant = motionFamily ? Math.max(0, Number(motionValue.slice(motionFamily.id.length + 1)) - 1) : 0;
+    const phase = (frame % 12) / 12;
+    const eased = 1 - Math.pow(1 - Math.min(1, phase * (1.18 + variant * .035)), 3);
+    const amount = .16 + variant * .035;
+    let offsetX = 0, offsetY = 0, scale = 1, rotation = 0, opacity = 1;
+    if (motionFamily?.id === "rise") offsetY = height * amount * (1 - eased);
+    if (motionFamily?.id === "drop") offsetY = -height * amount * (1 - eased);
+    if (motionFamily?.id === "slide-left") offsetX = -width * amount * (1 - eased);
+    if (motionFamily?.id === "slide-right") offsetX = width * amount * (1 - eased);
+    if (motionFamily?.id === "zoom-in") scale = .28 + .72 * eased;
+    if (motionFamily?.id === "zoom-out") scale = 1 + amount * 1.7 * (1 - eased);
+    if (motionFamily?.id === "bounce") offsetY = height * amount * (1 - eased) + Math.sin(eased * Math.PI * (2 + variant * .16)) * height * amount * .16 * (1 - eased);
+    if (motionFamily?.id === "swing") rotation = Math.sin(eased * Math.PI * 2.5) * amount * .9 * (1 - eased);
+    if (motionFamily?.id === "wave") offsetY = Math.sin(phase * Math.PI * 2 + variant * .4) * height * amount * .09;
+    if (motionFamily?.id === "pulse") scale = 1 + Math.sin(phase * Math.PI * 2 + variant * .18) * amount * .17;
+    if (effect === "fire" || effect === "bleed") offsetY += Math.sin(frame * Math.PI / 6) * width * .006;
+    if (effect === "fire") opacity = .82 + .18 * (Math.sin(frame * Math.PI / 3 + variant) * .5 + .5);
+    const anchorY = artState.y * height + offsetY;
     const top = anchorY - blockHeight / 2;
+    ctx.save(); ctx.globalAlpha *= opacity;
+    ctx.translate(anchorX + offsetX, anchorY); ctx.rotate(rotation); ctx.scale(scale, scale); ctx.translate(-anchorX, -anchorY);
     if (effect === "glass") {
       const left = artState.alignment === "right" ? anchorX - blockWidth : artState.alignment === "left" ? anchorX : anchorX - blockWidth / 2;
       roundedRect(ctx, left, top, blockWidth, blockHeight, width * 0.025);
@@ -182,7 +219,7 @@
         }
       }
     });
-    ctx.shadowBlur = 0; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
+    ctx.restore();
   }
   function setArtRatio(value) {
     const [width, height] = artRatios[value] || artRatios.portrait;
@@ -193,8 +230,8 @@
   function refreshArtAnimation() {
     clearInterval(artAnimationTimer); artAnimationTimer = 0;
     drawArt(artCanvas, artFrame);
-    if (!document.hidden && ["fire", "bleed"].includes($("#art-effect").value)) {
-      artAnimationTimer = setInterval(() => { artFrame = (artFrame + 1) % 8; drawArt(artCanvas, artFrame); }, 130);
+    if (!document.hidden && ($("#art-motion").value !== "none" || ["fire", "bleed"].includes($("#art-effect").value))) {
+      artAnimationTimer = setInterval(() => { artFrame = (artFrame + 1) % 12; drawArt(artCanvas, artFrame); }, 100);
     }
   }
   function chooseArtScript(value) {
@@ -228,13 +265,13 @@
       const frameCanvas = document.createElement("canvas"); frameCanvas.width = width; frameCanvas.height = height;
       const encoder = gif.GIFEncoder();
       await document.fonts.ready;
-      for (let frame = 0; frame < 8; frame += 1) {
+      for (let frame = 0; frame < 12; frame += 1) {
         drawArt(frameCanvas, frame);
         const pixels = frameCanvas.getContext("2d").getImageData(0, 0, width, height).data;
         const palette = gif.quantize(pixels, 256, { format: "rgb444" });
         const indexed = gif.applyPalette(pixels, palette, "rgb444");
-        encoder.writeFrame(indexed, width, height, { palette, delay: 120, repeat: frame === 0 ? 0 : -1, dispose: 1 });
-        button.textContent = `Making GIF… ${frame + 1}/8`;
+        encoder.writeFrame(indexed, width, height, { palette, delay: 100, repeat: frame === 0 ? 0 : -1, dispose: 1 });
+        button.textContent = `Making GIF… ${frame + 1}/12`;
       }
       encoder.finish(); artDownload(new Blob([encoder.bytes()], { type: "image/gif" }), "urdu-poetry-poster.gif"); toast("Animated GIF saved");
     } catch (error) { toast("GIF export failed. Try a smaller picture or PNG instead."); }
@@ -265,6 +302,7 @@
   $("#art-spacing").addEventListener("input", (event) => { $("#art-spacing-output").value = `${(Number(event.target.value) / 10).toFixed(1)}×`; drawArt(); });
   $("#art-color").addEventListener("input", () => drawArt());
   $("#art-effect").addEventListener("change", refreshArtAnimation);
+  $("#art-motion").addEventListener("change", refreshArtAnimation);
   document.querySelectorAll("[data-art-align]").forEach((button) => button.addEventListener("click", () => {
     artState.alignment = button.dataset.artAlign;
     document.querySelectorAll("[data-art-align]").forEach((item) => { const active = item === button; item.classList.toggle("active", active); item.setAttribute("aria-pressed", String(active)); });
