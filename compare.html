@@ -10,7 +10,7 @@
   <meta property="og:url" content="https://mianashfaq.github.io/UrduFonts/compare.html">
   <meta name="theme-color" content="#173f35">
   <title>Urdu Font Specimen Lab — UrduFonts</title>
-  <link rel="stylesheet" href="styles.css?v=20261203-5">
+  <link rel="stylesheet" href="styles.css?v=20261203-6">
 </head>
 <body class="lab-page">
   <header class="site-header lab-header">
@@ -37,6 +37,26 @@
         <label class="lab-color"><span>Paper</span><select id="paper-control"><option value="cream">Warm paper</option><option value="white">White</option><option value="ink">Dark ink</option></select></label>
       </div>
       <div class="lab-view-row"><span>Compare layout</span><div class="lab-view-switch" role="group" aria-label="Compare layout"><button type="button" data-view="stacked" class="active" aria-pressed="true">Stacked</button><button type="button" data-view="overlay" aria-pressed="false">Overlay</button></div><p id="view-help">Read each font in its own specimen card.</p></div>
+      <section class="pairing-panel" aria-labelledby="pairing-title">
+        <div class="pairing-heading"><div><div class="eyebrow">PAIR TWO TYPEFACES</div><h2 id="pairing-title">Set a voice for the headline and the story.</h2></div><button id="copy-pair-css" class="secondary-button" type="button">Copy font setup</button></div>
+        <div class="pairing-controls">
+          <label>Headline font<select id="heading-font"><option value="">Loading fonts…</option></select></label>
+          <label>Reading font<select id="body-font"><option value="">Loading fonts…</option></select></label>
+          <label>Preview context<select id="scene-choice"><option value="article">News article</option><option value="poetry">Poetry page</option><option value="book">Book spread</option><option value="mobile">Phone feed</option></select></label>
+        </div>
+        <article class="publication-preview" id="publication-preview" data-layout="article" data-paper="cream">
+          <div class="publication-topline"><span id="publication-context">DAILY EDITION · CULTURE</span><span>اردو · ۲۰۲۶</span></div>
+          <div class="publication-content" dir="rtl">
+            <div class="publication-kicker" id="publication-kicker">زبان و ثقافت</div>
+            <h3 id="publication-title" lang="ur" dir="rtl"></h3>
+            <p class="publication-deck" id="publication-deck" lang="ur" dir="rtl"></p>
+            <div class="publication-rule"><span>✳</span></div>
+            <p class="publication-body" id="publication-body" lang="ur" dir="rtl"></p>
+            <p class="publication-byline" id="publication-byline" lang="ur" dir="rtl">تحریر: اردو فانٹس</p>
+          </div>
+          <div class="publication-footer"><span>TYPE PAIRING PREVIEW</span><span id="publication-font-label"></span></div>
+        </article>
+      </section>
       <div class="lab-toolbar"><p id="lab-count" aria-live="polite">Loading fonts…</p><div><button id="export-button" class="secondary-button" type="button">Save PNG</button><button id="share-button" class="secondary-button" type="button">Share specimen</button><button id="add-font" class="primary-button" type="button">＋ Add a font</button></div></div>
       <label class="lab-search"><span aria-hidden="true">⌕</span><span class="sr-only">Find a font to add</span><input id="lab-search" type="search" placeholder="Find a font by name…" autocomplete="off"><span class="lab-search-hint">Choose a result to add it</span></label>
       <div class="lab-suggestions" id="lab-suggestions" role="listbox" aria-label="Font search results" hidden></div>
@@ -45,6 +65,6 @@
     <p class="lab-note">Font rendering depends on your browser and device. This tool compares the visible results on this page; it does not certify glyph coverage or licensing.</p>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="js/compare.js?v=20261203-5"></script>
+  <script src="js/compare.js?v=20261203-6"></script>
 </body>
 </html>

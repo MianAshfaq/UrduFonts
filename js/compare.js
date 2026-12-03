@@ -16,10 +16,19 @@
   let toastTimer;
   let sampleMode = "paragraph";
   let viewMode = "stacked";
+  let headingFont = null;
+  let bodyFont = null;
 
   function toast(message) {
     const node = $("#toast"); node.textContent = message; node.classList.add("show");
     clearTimeout(toastTimer); toastTimer = setTimeout(() => node.classList.remove("show"), 2000);
+  }
+  async function copyText(text, label) {
+    try { await navigator.clipboard.writeText(text); toast(`${label} copied`); }
+    catch {
+      const field = document.createElement("textarea"); field.value = text; field.style.position = "fixed"; field.style.opacity = "0"; document.body.append(field); field.select();
+      const copied = document.execCommand("copy"); field.remove(); toast(copied ? `${label} copied` : "Copy was unavailable in this browser");
+    }
   }
   function loadCss(font) {
     if (loaded.has(font.css)) return;
@@ -34,8 +43,45 @@
     url.searchParams.set("leading", $("#spacing-control").value);
     url.searchParams.set("paper", $("#paper-control").value);
     url.searchParams.set("view", viewMode);
+    url.searchParams.set("heading", headingFont?.slug || "");
+    url.searchParams.set("body", bodyFont?.slug || "");
+    url.searchParams.set("scene", $("#scene-choice").value);
     history.replaceState(null, "", url);
-    sessionStorage.setItem("urdufonts-lab", JSON.stringify({ fonts: selected.map((font) => font.slug), text: $("#lab-text").value, size: $("#size-control").value, leading: $("#spacing-control").value, paper: $("#paper-control").value, view: viewMode }));
+    sessionStorage.setItem("urdufonts-lab", JSON.stringify({ fonts: selected.map((font) => font.slug), text: $("#lab-text").value, size: $("#size-control").value, leading: $("#spacing-control").value, paper: $("#paper-control").value, view: viewMode, heading: headingFont?.slug || "", body: bodyFont?.slug || "", scene: $("#scene-choice").value }));
+  }
+  function renderPairing() {
+    if (!headingFont || !bodyFont) return;
+    loadCss(headingFont); loadCss(bodyFont);
+    const raw = $("#lab-text").value.trim() || "اردو زبان بہت خوبصورت ہے۔";
+    const lines = raw.split(/\r?\n/).map((line) => line.replace(/^>\s*/, "").trim()).filter(Boolean);
+    const title = lines[0] || "اردو زبان بہت خوبصورت ہے۔";
+    $("#publication-title").textContent = title.length > 100 ? `${title.slice(0, 100)}…` : title;
+    $("#publication-deck").textContent = lines[1] || "لفظوں کی اپنی ایک دنیا ہوتی ہے۔";
+    $("#publication-body").textContent = lines.join("\n\n");
+    $("#publication-title").style.fontFamily = JSON.stringify(headingFont.family);
+    $("#publication-kicker").style.fontFamily = JSON.stringify(headingFont.family);
+    ["#publication-deck", "#publication-body", "#publication-byline"].forEach((selector) => { $(selector).style.fontFamily = JSON.stringify(bodyFont.family); });
+    const layout = $("#scene-choice").value;
+    $("#publication-preview").dataset.layout = layout;
+    $("#publication-preview").dataset.paper = $("#paper-control").value;
+    const labels = { article: "NEWS ARTICLE", poetry: "POETRY PAGE", book: "BOOK SPREAD", mobile: "PHONE FEED" };
+    $("#publication-context").textContent = labels[layout];
+    $("#publication-font-label").textContent = `${headingFont.name} / ${bodyFont.name}`;
+    updateUrl();
+  }
+  function populatePairSelectors(params, saved) {
+    const headingSelect = $("#heading-font"), bodySelect = $("#body-font");
+    const options = document.createDocumentFragment();
+    fonts.forEach((font) => {
+      const option = document.createElement("option"); option.value = font.slug; option.textContent = font.name; options.append(option);
+    });
+    headingSelect.replaceChildren(options.cloneNode(true)); bodySelect.replaceChildren(options.cloneNode(true));
+    const resolve = (requested, fallback) => fonts.find((font) => font.slug === requested) || fonts.find((font) => font.slug === fallback) || fonts[0];
+    headingFont = resolve(params.get("heading") || saved.heading, "jameel-noori-kasheeda-regular-1");
+    bodyFont = resolve(params.get("body") || saved.body, "naskh-unicode-regular-1");
+    headingSelect.value = headingFont.slug; bodySelect.value = bodyFont.slug;
+    const scene = params.get("scene") || saved.scene;
+    if (["article", "poetry", "book", "mobile"].includes(scene)) $("#scene-choice").value = scene;
   }
   function render() {
     grid.replaceChildren(); grid.dataset.paper = $("#paper-control").value; grid.dataset.view = viewMode;
@@ -65,7 +111,7 @@
       card.append(head, stage, foot); grid.append(card);
       const add = $("#add-font"); add.disabled = selected.length >= 4; add.textContent = selected.length >= 4 ? "4 fonts selected" : "＋ Add a font";
       $("#lab-count").textContent = `${selected.length} of 4 fonts selected · ${fonts.length.toLocaleString()} in the library`;
-      updateUrl(); return;
+      updateUrl(); renderPairing(); return;
     }
     selected.forEach((font, index) => {
       loadCss(font);
@@ -85,7 +131,7 @@
     });
     const add = $("#add-font"); add.disabled = selected.length >= 4; add.textContent = selected.length >= 4 ? "4 fonts selected" : "＋ Add a font";
     $("#lab-count").textContent = `${selected.length} of 4 fonts selected · ${fonts.length.toLocaleString()} in the library`;
-    updateUrl();
+    updateUrl(); renderPairing();
   }
   function addFont(font) {
     if (!font || selected.some((item) => item.slug === font.slug)) return;
@@ -164,6 +210,15 @@
   $("#size-control").addEventListener("input", (event) => { $("#size-output").value = `${event.target.value}px`; render(); });
   $("#spacing-control").addEventListener("input", (event) => { $("#spacing-output").value = `${(Number(event.target.value) / 10).toFixed(1)}×`; render(); });
   $("#paper-control").addEventListener("change", render);
+  $("#heading-font").addEventListener("change", () => { headingFont = fonts.find((font) => font.slug === $("#heading-font").value); renderPairing(); });
+  $("#body-font").addEventListener("change", () => { bodyFont = fonts.find((font) => font.slug === $("#body-font").value); renderPairing(); });
+  $("#scene-choice").addEventListener("change", renderPairing);
+  $("#copy-pair-css").addEventListener("click", () => {
+    if (!headingFont || !bodyFont) return;
+    const base = new URL("./", location.href);
+    const snippet = `<link rel="stylesheet" href="${new URL(headingFont.css, base).href}">\n<link rel="stylesheet" href="${new URL(bodyFont.css, base).href}">\n\nh1, .urdu-heading { font-family: ${JSON.stringify(headingFont.family)}, sans-serif; }\nbody, .urdu-body { font-family: ${JSON.stringify(bodyFont.family)}, sans-serif; }`;
+    copyText(snippet, "Font setup");
+  });
   document.querySelectorAll("[data-sample]").forEach((button) => button.addEventListener("click", () => {
     sampleMode = button.dataset.sample;
     document.querySelectorAll("[data-sample]").forEach((item) => item.classList.toggle("active", item === button));
@@ -197,6 +252,7 @@
     const params = new URLSearchParams(location.search);
     let saved = {};
     try { saved = JSON.parse(sessionStorage.getItem("urdufonts-lab") || "{}"); } catch { saved = {}; }
+    populatePairSelectors(params, saved);
     const fromUrl = (params.get("fonts") || "").split(",").filter(Boolean).map((slug) => fonts.find((font) => font.slug === slug)).filter(Boolean);
     const fromSession = Array.isArray(saved.fonts) ? saved.fonts.map((slug) => fonts.find((font) => font.slug === slug)).filter(Boolean) : [];
     const initialFonts = fromUrl.length ? fromUrl : fromSession.length ? fromSession : defaults.map((slug) => fonts.find((font) => font.slug === slug)).filter(Boolean);
@@ -214,6 +270,6 @@
     }
     $("#size-output").value = `${$("#size-control").value}px`;
     $("#spacing-output").value = `${(Number($("#spacing-control").value) / 10).toFixed(1)}×`;
-    grid.setAttribute("aria-busy", "false"); render();
+    grid.setAttribute("aria-busy", "false"); render(); renderPairing();
   }).catch(() => { $("#lab-count").textContent = "The font database could not be loaded."; grid.setAttribute("aria-busy", "false"); });
 })();
