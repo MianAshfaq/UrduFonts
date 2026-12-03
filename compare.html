@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Compare Urdu fonts side by side using your own text. Adjust the size and line spacing, then share your specimen.">
-  <meta property="og:title" content="Urdu Type Specimen Lab — UrduFonts">
-  <meta property="og:description" content="Test Urdu fonts with poetry, letter forms, and your own text. Build and share a custom typography specimen.">
+  <meta name="description" content="Compare Urdu fonts and design calligraphy or poetry posters on your own photo. Choose Nastaleeq, Diwani, Thuluth, Kufi, text effects, and export PNG or animated GIF.">
+  <meta property="og:title" content="Urdu Font & Calligraphy Studio — UrduFonts">
+  <meta property="og:description" content="Compare Urdu type, try Diwani and Thuluth calligraphy styles, and make a poetry poster from your own photo. Save PNG or animated GIF.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mianashfaq.github.io/UrduFonts/compare.html">
   <meta name="theme-color" content="#173f35">
-  <title>Urdu Font Specimen Lab — UrduFonts</title>
-  <link rel="stylesheet" href="styles.css?v=20261203-6">
+  <title>Urdu Font & Calligraphy Studio — UrduFonts</title>
+  <link rel="stylesheet" href="styles.css?v=20261203-9">
 </head>
 <body class="lab-page">
   <header class="site-header lab-header">
@@ -18,6 +18,7 @@
     <nav class="header-nav" aria-label="Main navigation">
       <a href="index.html#library">Browse</a>
       <a href="compare.html" aria-current="page">Specimen lab</a>
+      <a href="#image-studio-title">Poetry studio</a>
       <a href="https://github.com/MianAshfaq/UrduFonts">GitHub</a>
       <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
     </nav>
@@ -27,6 +28,7 @@
       <div class="eyebrow">URDU TYPE · SIDE BY SIDE</div>
       <h1>Find the right<br><em>voice for your words.</em></h1>
       <p>Compare up to four fonts with the same text. Tune the specimen, then share your shortlist with anyone.</p>
+      <p class="lab-studio-link"><a href="#image-studio-title">Make an Urdu calligraphy poster <span aria-hidden="true">↗</span></a></p>
     </section>
     <section class="lab-controls" aria-label="Specimen settings">
       <div class="lab-sample-heading"><label for="lab-text">Your Urdu text</label><div class="lab-presets" aria-label="Specimen presets"><button type="button" data-sample="paragraph" class="active">Paragraph</button><button type="button" data-sample="poetry">Poetry</button><button type="button" data-sample="letters">Letter stress</button><button type="button" data-sample="mixed">Urdu + Latin</button></div></div>
@@ -62,9 +64,26 @@
       <div class="lab-suggestions" id="lab-suggestions" role="listbox" aria-label="Font search results" hidden></div>
     </section>
     <section class="lab-grid" id="lab-grid" aria-label="Font specimens" aria-busy="true"></section>
+    <section class="image-studio" aria-labelledby="image-studio-title">
+      <div class="image-studio-intro"><div class="eyebrow">MAKE AN URDU POETRY POSTER</div><h2 id="image-studio-title">Your words, on your picture.</h2><p>Choose a photo, add Urdu poetry, drag it into place, and save a ready-to-share image. Your photo stays on this device.</p></div>
+      <div class="image-studio-layout">
+        <div class="image-studio-controls">
+          <label class="art-upload" for="art-image"><span class="art-upload-mark">＋</span><span><strong>Choose a picture</strong><small>JPG, PNG or WebP · up to 20 MB</small></span><input id="art-image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <label class="art-field">Your Urdu text<textarea id="art-text" lang="ur" dir="rtl" rows="5" maxlength="500" placeholder="اپنی پسند کا شعر یا عبارت لکھیں">دل سے جو بات نکلتی ہے اثر رکھتی ہے&#10;پر نہیں، طاقتِ پرواز مگر رکھتی ہے</textarea></label>
+          <div class="art-controls-row"><label class="art-field">Calligraphy style<select id="art-script"><option value="manual">Choose manually</option><option value="nastaleeq">Urdu Nastaleeq</option><option value="diwani">Diwani · ornate</option><option value="thuluth">Thuluth · bold</option><option value="kufi">Kufi · geometric</option><option value="naskh">Naskh · readable</option></select></label><label class="art-field">Font<select id="art-font"><option value="">Loading fonts…</option></select></label></div>
+          <div class="art-controls-row"><label class="art-field">Canvas size<select id="art-ratio"><option value="portrait">Portrait · 4:5</option><option value="square">Square · 1:1</option><option value="landscape">Landscape · 16:9</option></select></label><span class="art-format-hint">Calligraphy styles use the matching fonts already in the library.</span></div>
+          <label class="lab-range art-size"><span>Text size <output id="art-size-output">64px</output></span><input id="art-size" type="range" min="32" max="116" value="64"></label>
+          <label class="lab-range art-spacing"><span>Line spacing <output id="art-spacing-output">1.4×</output></span><input id="art-spacing" type="range" min="10" max="24" value="14"></label>
+          <div class="art-controls-row art-bottom-row"><label class="art-color">Text color <input id="art-color" type="color" value="#ffffff"></label><label class="art-field art-effect">Text finish<select id="art-effect"><option value="clean">Clean</option><option value="calligraphy">Calligraphy ink</option><option value="gold">Gold foil</option><option value="glass">Glass panel</option><option value="fire">Fire lettering · animated</option><option value="bleed">Ink bleed · animated</option></select></label></div>
+          <div class="art-align-row"><span>Text alignment</span><div class="lab-view-switch" role="group" aria-label="Text alignment"><button type="button" data-art-align="right" class="active" aria-pressed="true">Right</button><button type="button" data-art-align="center" aria-pressed="false">Center</button><button type="button" data-art-align="left" aria-pressed="false">Left</button></div></div>
+          <div class="art-actions"><button id="art-save-png" class="secondary-button" type="button" disabled>Save PNG</button><button id="art-save-gif" class="primary-button" type="button" disabled>Save animated GIF</button></div><p class="art-export-note">GIFs use a smaller color palette; PNG keeps full photo quality.</p>
+        </div>
+        <div class="art-preview-wrap"><div class="art-preview-hint" id="art-hint">Choose a picture to start. Drag on the preview to place your text. Use arrow keys for fine positioning.</div><canvas id="art-canvas" width="1200" height="1500" tabindex="0" role="img" aria-label="Urdu poetry image preview. Use arrow keys to move text."></canvas></div>
+      </div>
+    </section>
     <p class="lab-note">Font rendering depends on your browser and device. This tool compares the visible results on this page; it does not certify glyph coverage or licensing.</p>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="js/compare.js?v=20261203-6"></script>
+  <script src="js/compare.js?v=20261203-9"></script>
 </body>
 </html>

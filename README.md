@@ -6,7 +6,7 @@ A searchable, GitHub Pages-hosted Urdu font library and lightweight font CDN. Th
 
 **Urdu type specimen lab:** <https://mianashfaq.github.io/UrduFonts/compare.html>
 
-The specimen lab compares up to four fonts using paragraph, poetry, letter-stress, Urdu-and-Latin, or custom samples. Users can tune size and line spacing, compare layered type texture, save a PNG specimen, and share a URL that restores the settings. Pairing controls preview separate headline and reading fonts in news, poetry, book, and phone layouts, with a copyable CSS setup. Previews run in the browser; results depend on browser font shaping and do not certify glyph coverage or licensing.
+The specimen lab compares up to four fonts using paragraph, poetry, letter-stress, Urdu-and-Latin, or custom samples. Users can tune size and line spacing, compare layered type texture, save a PNG specimen, and share a URL that restores the settings. Pairing controls preview separate headline and reading fonts in news, poetry, book, and phone layouts, with a copyable CSS setup. The Urdu Poetry Image Studio lets visitors add Urdu text to a local photo, choose from the font library, switch calligraphy presets for Nastaleeq, Diwani, Thuluth, Kufi, or Naskh, adjust size, spacing, color and alignment, then position text by dragging or keyboard arrows. Text finishes include calligraphy ink, gold foil, glass, live animated fire, and ink bleed. Save the design as PNG or animated GIF. Photo editing and rendering happen in the browser; photos are not uploaded. GIF export is smaller and uses a limited palette; PNG preserves full color. Previews run in the browser; results depend on browser font shaping and do not certify glyph coverage or licensing.
 
 ## Library status
 

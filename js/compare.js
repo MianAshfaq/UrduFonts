@@ -18,6 +18,12 @@
   let viewMode = "stacked";
   let headingFont = null;
   let bodyFont = null;
+  let artAnimationTimer = 0;
+  let artFrame = 0;
+  const artCanvas = $("#art-canvas");
+  const artContext = artCanvas.getContext("2d");
+  const artState = { image: null, objectUrl: "", x: 0.5, y: 0.55, alignment: "right", dragging: false };
+  const artRatios = { portrait: [1200, 1500], square: [1200, 1200], landscape: [1600, 900] };
 
   function toast(message) {
     const node = $("#toast"); node.textContent = message; node.classList.add("show");
@@ -80,9 +86,204 @@
     headingFont = resolve(params.get("heading") || saved.heading, "jameel-noori-kasheeda-regular-1");
     bodyFont = resolve(params.get("body") || saved.body, "naskh-unicode-regular-1");
     headingSelect.value = headingFont.slug; bodySelect.value = bodyFont.slug;
+    const artSelect = $("#art-font"), artOptions = document.createDocumentFragment();
+    fonts.forEach((font) => { const option = document.createElement("option"); option.value = font.slug; option.textContent = font.name; artOptions.append(option); });
+    artSelect.replaceChildren(artOptions);
+    artSelect.value = fonts.find((font) => font.slug === "fajer-noori-nastalique-regular-1")?.slug || headingFont.slug;
+    $("#art-size-output").value = `${$("#art-size").value}px`;
+    $("#art-spacing-output").value = `${(Number($("#art-spacing").value) / 10).toFixed(1)}×`;
     const scene = params.get("scene") || saved.scene;
     if (["article", "poetry", "book", "mobile"].includes(scene)) $("#scene-choice").value = scene;
   }
+
+  function artLines(ctx, text, maxWidth) {
+    const lines = [];
+    text.split(/\r?\n/).forEach((paragraph) => {
+      let line = "";
+      paragraph.trim().split(/\s+/).filter(Boolean).forEach((word) => {
+        const candidate = line ? `${line} ${word}` : word;
+        if (line && ctx.measureText(candidate).width > maxWidth) { lines.push(line); line = word; } else line = candidate;
+      });
+      if (line) lines.push(line);
+    });
+    return lines;
+  }
+  function roundedRect(ctx, x, y, width, height, radius) {
+    const r = Math.min(radius, width / 2, height / 2);
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + width, y, x + width, y + height, r);
+    ctx.arcTo(x + width, y + height, x, y + height, r); ctx.arcTo(x, y + height, x, y, r); ctx.arcTo(x, y, x + width, y, r); ctx.closePath();
+  }
+  function drawArt(target = artCanvas, frame = 0) {
+    if (!target) return;
+    const ctx = target.getContext("2d"), width = target.width, height = target.height;
+    const effect = $("#art-effect").value, text = $("#art-text").value.trim();
+    ctx.clearRect(0, 0, width, height);
+    if (artState.image) {
+      const scale = Math.max(width / artState.image.naturalWidth, height / artState.image.naturalHeight);
+      const drawWidth = artState.image.naturalWidth * scale, drawHeight = artState.image.naturalHeight * scale;
+      ctx.drawImage(artState.image, (width - drawWidth) / 2, (height - drawHeight) / 2, drawWidth, drawHeight);
+    } else {
+      const backdrop = ctx.createLinearGradient(0, 0, width, height); backdrop.addColorStop(0, "#314f46"); backdrop.addColorStop(1, "#162c25");
+      ctx.fillStyle = backdrop; ctx.fillRect(0, 0, width, height);
+    }
+    if (!text) return;
+    const font = fonts.find((item) => item.slug === $("#art-font").value);
+    if (font) { loadCss(font); ctx.font = `${Number($("#art-size").value) * width / 1200}px ${JSON.stringify(font.family)}, sans-serif`; }
+    else ctx.font = `${Number($("#art-size").value) * width / 1200}px sans-serif`;
+    ctx.direction = "rtl";
+    ctx.textAlign = artState.alignment;
+    ctx.textBaseline = "middle";
+    const size = Number($("#art-size").value) * width / 1200;
+    const lineHeight = size * Number($("#art-spacing").value) / 10;
+    const maxWidth = width * 0.82;
+    const lines = artLines(ctx, text, maxWidth).slice(0, 8);
+    const widths = lines.map((line) => Math.min(ctx.measureText(line).width, maxWidth));
+    const blockWidth = Math.min(maxWidth, Math.max(...widths, size) + width * 0.07);
+    const blockHeight = Math.max(size, lines.length * lineHeight) + width * 0.05;
+    const anchorX = artState.x * width;
+    const wobble = effect === "fire" ? Math.sin(frame * Math.PI / 4) * width * 0.007 : Math.sin(frame * Math.PI / 4) * width * 0.003;
+    const anchorY = artState.y * height + wobble;
+    const top = anchorY - blockHeight / 2;
+    if (effect === "glass") {
+      const left = artState.alignment === "right" ? anchorX - blockWidth : artState.alignment === "left" ? anchorX : anchorX - blockWidth / 2;
+      roundedRect(ctx, left, top, blockWidth, blockHeight, width * 0.025);
+      ctx.fillStyle = "rgba(246, 248, 242, .24)"; ctx.fill();
+      ctx.strokeStyle = "rgba(255, 255, 255, .48)"; ctx.lineWidth = Math.max(1, width / 700); ctx.stroke();
+    }
+    if (effect === "fire") {
+      ctx.shadowColor = "rgba(255, 83, 12, .95)"; ctx.shadowBlur = width * (0.055 + (frame % 3) * 0.012);
+    } else if (effect === "calligraphy") {
+      ctx.shadowColor = "rgba(39, 23, 8, .68)"; ctx.shadowBlur = width * 0.014; ctx.shadowOffsetY = width * 0.004;
+    } else if (effect === "bleed") {
+      ctx.shadowColor = "rgba(90, 0, 17, .9)"; ctx.shadowBlur = width * 0.025; ctx.shadowOffsetY = width * 0.008;
+    } else {
+      ctx.shadowColor = "rgba(0, 0, 0, .65)"; ctx.shadowBlur = width * 0.018; ctx.shadowOffsetY = width * 0.006;
+    }
+    lines.forEach((line, index) => {
+      const y = anchorY + (index - (lines.length - 1) / 2) * lineHeight;
+      if (effect === "fire") {
+        const flame = ctx.createLinearGradient(0, y - size * 0.65, 0, y + size * 0.6);
+        flame.addColorStop(0, "#fff8a5"); flame.addColorStop(.28, "#ffc72f"); flame.addColorStop(.62, "#ff6a16"); flame.addColorStop(1, "#b90e08"); ctx.fillStyle = flame;
+      } else if (effect === "gold") {
+        const gold = ctx.createLinearGradient(0, y - size * 0.6, 0, y + size * 0.6);
+        gold.addColorStop(0, "#fff6c5"); gold.addColorStop(.24, "#e8c76a"); gold.addColorStop(.5, "#fff0a0"); gold.addColorStop(.72, "#b88a2d"); gold.addColorStop(1, "#f6dd8b"); ctx.fillStyle = gold;
+      } else if (effect === "bleed") {
+        const ink = ctx.createLinearGradient(0, y - size / 2, 0, y + size / 2);
+        ink.addColorStop(0, $("#art-color").value); ink.addColorStop(.65, "#8d1020"); ink.addColorStop(1, "#4d0714"); ctx.fillStyle = ink;
+      } else ctx.fillStyle = $("#art-color").value;
+      if (effect === "calligraphy") { ctx.lineJoin = "round"; ctx.lineWidth = Math.max(1.5, size * .025); ctx.strokeStyle = "rgba(27, 21, 13, .8)"; ctx.strokeText(line, anchorX, y, maxWidth); }
+      ctx.fillText(line, anchorX, y, maxWidth);
+      if (effect === "bleed") {
+        const widthForLine = widths[index];
+        for (let drop = 0; drop < 3; drop += 1) {
+          const posX = anchorX + (artState.alignment === "center" ? (drop - 1) * widthForLine * .27 : artState.alignment === "right" ? -widthForLine * (.2 + drop * .27) : widthForLine * (.2 + drop * .27));
+          const drip = width * (.018 + ((drop + frame) % 4) * .008);
+          ctx.fillStyle = "rgba(112, 5, 24, .88)"; ctx.beginPath(); ctx.ellipse(posX, y + size * .32 + Math.sin(frame + drop) * width * .004, drip * .32, drip, 0, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    });
+    ctx.shadowBlur = 0; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
+  }
+  function setArtRatio(value) {
+    const [width, height] = artRatios[value] || artRatios.portrait;
+    artCanvas.width = width; artCanvas.height = height;
+    artCanvas.style.aspectRatio = `${width} / ${height}`;
+    drawArt();
+  }
+  function refreshArtAnimation() {
+    clearInterval(artAnimationTimer); artAnimationTimer = 0;
+    drawArt(artCanvas, artFrame);
+    if (!document.hidden && ["fire", "bleed"].includes($("#art-effect").value)) {
+      artAnimationTimer = setInterval(() => { artFrame = (artFrame + 1) % 8; drawArt(artCanvas, artFrame); }, 130);
+    }
+  }
+  function chooseArtScript(value) {
+    const patterns = { nastaleeq: /nastaleeq|nastalique/i, diwani: /diwani/i, thuluth: /thuluth/i, kufi: /kufi/i, naskh: /naskh/i };
+    const font = fonts.find((item) => patterns[value]?.test(item.name));
+    if (!font) { toast("No matching font found in the library"); return; }
+    $("#art-font").value = font.slug; redrawArtAfterFontLoad();
+  }
+  async function loadArtImage(file) {
+    if (!file) return;
+    if (!/^image\/(png|jpeg|webp)$/.test(file.type) || file.size > 20 * 1024 * 1024) { toast("Choose a JPG, PNG or WebP image under 20 MB"); return; }
+    if (artState.objectUrl) URL.revokeObjectURL(artState.objectUrl);
+    artState.objectUrl = URL.createObjectURL(file);
+    const image = new Image();
+    image.onload = () => { artState.image = image; artState.x = .5; artState.y = .55; $("#art-hint").textContent = "Drag on the picture to place the text. Arrow keys make small adjustments."; $("#art-save-png").disabled = false; $("#art-save-gif").disabled = false; drawArt(); };
+    image.onerror = () => toast("This image could not be opened. Try a JPG, PNG or WebP file.");
+    image.src = artState.objectUrl;
+  }
+  function artDownload(blob, filename) {
+    const url = URL.createObjectURL(blob), link = document.createElement("a"); link.href = url; link.download = filename; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+  async function saveArtGif() {
+    if (!artState.image) return;
+    const button = $("#art-save-gif"); button.disabled = true;
+    try {
+      button.textContent = "Making GIF…";
+      const gif = await import(new URL("js/vendor/gifenc.esm.js", location.href).href);
+      const [outputWidth, outputHeight] = artRatios[$("#art-ratio").value] || artRatios.portrait;
+      const width = 640, height = Math.round(width * outputHeight / outputWidth);
+      const frameCanvas = document.createElement("canvas"); frameCanvas.width = width; frameCanvas.height = height;
+      const encoder = gif.GIFEncoder();
+      await document.fonts.ready;
+      for (let frame = 0; frame < 8; frame += 1) {
+        drawArt(frameCanvas, frame);
+        const pixels = frameCanvas.getContext("2d").getImageData(0, 0, width, height).data;
+        const palette = gif.quantize(pixels, 256, { format: "rgb444" });
+        const indexed = gif.applyPalette(pixels, palette, "rgb444");
+        encoder.writeFrame(indexed, width, height, { palette, delay: 120, repeat: frame === 0 ? 0 : -1, dispose: 1 });
+        button.textContent = `Making GIF… ${frame + 1}/8`;
+      }
+      encoder.finish(); artDownload(new Blob([encoder.bytes()], { type: "image/gif" }), "urdu-poetry-poster.gif"); toast("Animated GIF saved");
+    } catch (error) { toast("GIF export failed. Try a smaller picture or PNG instead."); }
+    finally { button.disabled = false; button.textContent = "Save animated GIF"; drawArt(); }
+  }
+  function moveArtText(event) {
+    const bounds = artCanvas.getBoundingClientRect();
+    artState.x = Math.max(0.04, Math.min(0.96, (event.clientX - bounds.left) / bounds.width));
+    artState.y = Math.max(0.05, Math.min(0.95, (event.clientY - bounds.top) / bounds.height));
+    drawArt();
+  }
+  function redrawArtAfterFontLoad() {
+    const font = fonts.find((item) => item.slug === $("#art-font").value);
+    if (!font) { drawArt(); return; }
+    loadCss(font);
+    document.fonts.load(`64px ${JSON.stringify(font.family)}`).then(() => drawArt()).catch(() => drawArt());
+  }
+  function saveArtPng() {
+    if (!artState.image) return;
+    artCanvas.toBlob((blob) => { if (blob) artDownload(blob, "urdu-poetry-poster.png"); else toast("PNG export failed. Try another picture."); }, "image/png");
+  }
+  $("#art-image").addEventListener("change", (event) => loadArtImage(event.target.files?.[0]));
+  $("#art-text").addEventListener("input", () => drawArt());
+  $("#art-script").addEventListener("change", (event) => { if (event.target.value !== "manual") chooseArtScript(event.target.value); });
+  $("#art-font").addEventListener("change", () => { $("#art-script").value = "manual"; redrawArtAfterFontLoad(); });
+  $("#art-ratio").addEventListener("change", (event) => setArtRatio(event.target.value));
+  $("#art-size").addEventListener("input", (event) => { $("#art-size-output").value = `${event.target.value}px`; drawArt(); });
+  $("#art-spacing").addEventListener("input", (event) => { $("#art-spacing-output").value = `${(Number(event.target.value) / 10).toFixed(1)}×`; drawArt(); });
+  $("#art-color").addEventListener("input", () => drawArt());
+  $("#art-effect").addEventListener("change", refreshArtAnimation);
+  document.querySelectorAll("[data-art-align]").forEach((button) => button.addEventListener("click", () => {
+    artState.alignment = button.dataset.artAlign;
+    document.querySelectorAll("[data-art-align]").forEach((item) => { const active = item === button; item.classList.toggle("active", active); item.setAttribute("aria-pressed", String(active)); });
+    drawArt();
+  }));
+  artCanvas.addEventListener("pointerdown", (event) => { artState.dragging = true; artCanvas.setPointerCapture(event.pointerId); moveArtText(event); });
+  artCanvas.addEventListener("pointermove", (event) => { if (artState.dragging) moveArtText(event); });
+  artCanvas.addEventListener("pointerup", () => { artState.dragging = false; });
+  artCanvas.addEventListener("pointercancel", () => { artState.dragging = false; });
+  artCanvas.addEventListener("keydown", (event) => {
+    const moves = { ArrowLeft: [-0.01, 0], ArrowRight: [0.01, 0], ArrowUp: [0, -0.01], ArrowDown: [0, 0.01] };
+    if (!moves[event.key]) return;
+    event.preventDefault(); artState.x = Math.max(0.04, Math.min(0.96, artState.x + moves[event.key][0])); artState.y = Math.max(0.05, Math.min(0.95, artState.y + moves[event.key][1])); drawArt();
+  });
+  $(".art-preview-wrap").addEventListener("dragover", (event) => event.preventDefault());
+  $(".art-preview-wrap").addEventListener("drop", (event) => { event.preventDefault(); const file = [...(event.dataTransfer?.files || [])].find((item) => /^image\/(png|jpeg|webp)$/.test(item.type)); if (file) loadArtImage(file); });
+  $("#art-save-png").addEventListener("click", saveArtPng);
+  $("#art-save-gif").addEventListener("click", saveArtGif);
+  document.addEventListener("visibilitychange", refreshArtAnimation);
   function render() {
     grid.replaceChildren(); grid.dataset.paper = $("#paper-control").value; grid.dataset.view = viewMode;
     const size = `${$("#size-control").value}px`;
@@ -253,6 +454,7 @@
     let saved = {};
     try { saved = JSON.parse(sessionStorage.getItem("urdufonts-lab") || "{}"); } catch { saved = {}; }
     populatePairSelectors(params, saved);
+    setArtRatio($("#art-ratio").value);
     const fromUrl = (params.get("fonts") || "").split(",").filter(Boolean).map((slug) => fonts.find((font) => font.slug === slug)).filter(Boolean);
     const fromSession = Array.isArray(saved.fonts) ? saved.fonts.map((slug) => fonts.find((font) => font.slug === slug)).filter(Boolean) : [];
     const initialFonts = fromUrl.length ? fromUrl : fromSession.length ? fromSession : defaults.map((slug) => fonts.find((font) => font.slug === slug)).filter(Boolean);
