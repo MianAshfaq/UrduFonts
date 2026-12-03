@@ -1,0 +1,169 @@
+(() => {
+  const defaults = ["jameel-noori-nastaleeq-regular-1", "fajer-noori-nastalique-regular-1", "naskh-unicode-regular-1"];
+  const samples = {
+    paragraph: "اردو زبان بہت خوبصورت ہے۔ لفظوں کی اپنی ایک دنیا ہوتی ہے۔",
+    poetry: "دل ہی تو ہے نہ سنگ و خشت، درد سے بھر نہ آئے کیوں\n> روئیں گے ہم ہزار بار، کوئی ہمیں ستائے کیوں",
+    letters: "ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن ں و ہ ھ ء ی ے",
+    mixed: "اردو Typography — نستعلیق اور Naskh\n> Design with Urdu · ۱۲۳۴۵۶۷۸۹۰"
+  };
+  const $ = (selector) => document.querySelector(selector);
+  const grid = $("#lab-grid");
+  const search = $("#lab-search");
+  const suggestions = $("#lab-suggestions");
+  const selected = [];
+  const loaded = new Set();
+  let fonts = [];
+  let toastTimer;
+  let sampleMode = "paragraph";
+  let viewMode = "stacked";
+
+  function toast(message) {
+    const node = $("#toast"); node.textContent = message; node.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => node.classList.remove("show"), 2000);
+  }
+  function loadCss(font) {
+    if (loaded.has(font.css)) return;
+    loaded.add(font.css);
+    const link = document.createElement("link"); link.rel = "stylesheet"; link.href = new URL(font.css, location.href).href; document.head.append(link);
+  }
+  function updateUrl() {
+    const url = new URL(location.href);
+    url.searchParams.set("fonts", [...new Set(selected.map((font) => font.slug))].join(","));
+    url.searchParams.set("text", $("#lab-text").value);
+    url.searchParams.set("size", $("#size-control").value);
+    url.searchParams.set("leading", $("#spacing-control").value);
+    url.searchParams.set("paper", $("#paper-control").value);
+    url.searchParams.set("view", viewMode);
+    history.replaceState(null, "", url);
+    sessionStorage.setItem("urdufonts-lab", JSON.stringify({ fonts: selected.map((font) => font.slug), text: $("#lab-text").value, size: $("#size-control").value, leading: $("#spacing-control").value, paper: $("#paper-control").value, view: viewMode }));
+  }
+  function render() {
+    grid.replaceChildren(); grid.dataset.paper = $("#paper-control").value; grid.dataset.view = viewMode;
+    const size = `${$("#size-control").value}px`;
+    const leading = Number($("#spacing-control").value) / 10;
+    const content = $("#lab-text").value || "اردو زبان بہت خوبصورت ہے۔";
+    if (viewMode === "overlay" && selected.length) {
+      selected.forEach(loadCss);
+      const card = document.createElement("article"); card.className = "lab-overlay-card";
+      const head = document.createElement("div"); head.className = "lab-overlay-head";
+      const heading = document.createElement("h2"); heading.textContent = "Texture comparison"; head.append(heading);
+      const legend = document.createElement("div"); legend.className = "lab-overlay-legend";
+      selected.forEach((font, index) => {
+        const item = document.createElement("span"); item.className = `overlay-label overlay-label-${index + 1}`;
+        item.textContent = `${index + 1}. ${font.name}`; legend.append(item);
+      });
+      head.append(legend);
+      const stage = document.createElement("div"); stage.className = "lab-overlay-stage";
+      selected.forEach((font, index) => {
+        const sample = document.createElement("div"); sample.className = `lab-overlay-text overlay-text-${index + 1}`;
+        sample.lang = "ur"; sample.dir = "rtl"; sample.textContent = content;
+        sample.style.fontFamily = JSON.stringify(font.family); sample.style.fontSize = size; sample.style.lineHeight = String(leading);
+        stage.append(sample);
+      });
+      const foot = document.createElement("p"); foot.className = "lab-overlay-note";
+      foot.textContent = "Each color shows the same text set in a different font. Overlay is for comparing overall shape and texture.";
+      card.append(head, stage, foot); grid.append(card);
+      const add = $("#add-font"); add.disabled = selected.length >= 4; add.textContent = selected.length >= 4 ? "4 fonts selected" : "＋ Add a font";
+      $("#lab-count").textContent = `${selected.length} of 4 fonts selected · ${fonts.length.toLocaleString()} in the library`;
+      updateUrl(); return;
+    }
+    selected.forEach((font, index) => {
+      loadCss(font);
+      const card = document.createElement("article"); card.className = "lab-card";
+      const head = document.createElement("div"); head.className = "lab-card-head";
+      const number = document.createElement("span"); number.textContent = `SPECIMEN ${String(index + 1).padStart(2, "0")}`;
+      const name = document.createElement("h2"); name.textContent = font.name;
+      const remove = document.createElement("button"); remove.className = "lab-remove"; remove.type = "button"; remove.textContent = "Remove";
+      remove.setAttribute("aria-label", `Remove ${font.name}`);
+      remove.addEventListener("click", () => { selected.splice(index, 1); render(); });
+      head.append(number, name, remove);
+      const sample = document.createElement("div"); sample.className = "lab-specimen"; sample.lang = "ur"; sample.dir = "rtl"; sample.textContent = content;
+      sample.style.fontFamily = JSON.stringify(font.family); sample.style.fontSize = size; sample.style.lineHeight = String(leading);
+      sample.dataset.overlayOrder = String(index);
+      const foot = document.createElement("div"); foot.className = "lab-card-foot"; foot.textContent = `${font.styleName} · ${font.sizeLabel} · ${font.credit}`;
+      card.append(head, sample, foot); grid.append(card);
+    });
+    const add = $("#add-font"); add.disabled = selected.length >= 4; add.textContent = selected.length >= 4 ? "4 fonts selected" : "＋ Add a font";
+    $("#lab-count").textContent = `${selected.length} of 4 fonts selected · ${fonts.length.toLocaleString()} in the library`;
+    updateUrl();
+  }
+  function addFont(font) {
+    if (!font || selected.some((item) => item.slug === font.slug)) return;
+    if (selected.length >= 4) { toast("Remove a font to add another"); return; }
+    selected.push(font); search.value = ""; suggestions.hidden = true; render();
+  }
+  function showSuggestions() {
+    const query = search.value.trim().toLocaleLowerCase(); suggestions.replaceChildren();
+    if (!query) { suggestions.hidden = true; return; }
+    const results = fonts.filter((font) => !selected.some((item) => item.slug === font.slug) && `${font.name} ${font.family} ${font.slug}`.toLocaleLowerCase().includes(query)).slice(0, 8);
+    results.forEach((font) => {
+      const button = document.createElement("button"); button.type = "button"; button.role = "option"; button.textContent = font.name;
+      button.addEventListener("click", () => addFont(font)); suggestions.append(button);
+    });
+    if (!results.length) { const empty = document.createElement("span"); empty.className = "lab-no-results"; empty.textContent = "No fonts found"; suggestions.append(empty); }
+    suggestions.hidden = false;
+  }
+  function setupTheme() {
+    const stored = localStorage.getItem("urdufonts-theme");
+    const preferred = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = stored || preferred;
+    $("#theme-toggle").addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next; localStorage.setItem("urdufonts-theme", next);
+    });
+  }
+
+  $("#lab-text").addEventListener("input", render);
+  $("#size-control").addEventListener("input", (event) => { $("#size-output").value = `${event.target.value}px`; render(); });
+  $("#spacing-control").addEventListener("input", (event) => { $("#spacing-output").value = `${(Number(event.target.value) / 10).toFixed(1)}×`; render(); });
+  $("#paper-control").addEventListener("change", render);
+  document.querySelectorAll("[data-sample]").forEach((button) => button.addEventListener("click", () => {
+    sampleMode = button.dataset.sample;
+    document.querySelectorAll("[data-sample]").forEach((item) => item.classList.toggle("active", item === button));
+    $("#lab-text").value = samples[sampleMode]; render();
+  }));
+  document.querySelectorAll("[data-view]").forEach((button) => button.addEventListener("click", () => {
+    viewMode = button.dataset.view;
+    document.querySelectorAll("[data-view]").forEach((item) => { const active = item === button; item.classList.toggle("active", active); item.setAttribute("aria-pressed", String(active)); });
+    $("#view-help").textContent = viewMode === "overlay" ? "The same text is layered by font to compare overall texture." : "Read each font in its own specimen card.";
+    render();
+  }));
+  search.addEventListener("input", showSuggestions);
+  search.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") { event.preventDefault(); const first = suggestions.querySelector("button"); if (first) first.click(); }
+    if (event.key === "Escape") suggestions.hidden = true;
+  });
+  document.addEventListener("click", (event) => { if (!event.target.closest(".lab-search") && !event.target.closest(".lab-suggestions")) suggestions.hidden = true; });
+  $("#add-font").addEventListener("click", () => { search.focus(); showSuggestions(); });
+  $("#share-button").addEventListener("click", async () => {
+    updateUrl();
+    try { await navigator.clipboard.writeText(location.href); toast("Share link copied"); }
+    catch { toast("Copy the link from your browser address bar"); }
+  });
+
+  setupTheme();
+  fetch("data/fonts.json").then((response) => { if (!response.ok) throw new Error("Font data unavailable"); return response.json(); }).then((data) => {
+    fonts = data;
+    const params = new URLSearchParams(location.search);
+    let saved = {};
+    try { saved = JSON.parse(sessionStorage.getItem("urdufonts-lab") || "{}"); } catch { saved = {}; }
+    const fromUrl = (params.get("fonts") || "").split(",").filter(Boolean).map((slug) => fonts.find((font) => font.slug === slug)).filter(Boolean);
+    const fromSession = Array.isArray(saved.fonts) ? saved.fonts.map((slug) => fonts.find((font) => font.slug === slug)).filter(Boolean) : [];
+    const initialFonts = fromUrl.length ? fromUrl : fromSession.length ? fromSession : defaults.map((slug) => fonts.find((font) => font.slug === slug)).filter(Boolean);
+    selected.push(...initialFonts.filter((font, index) => initialFonts.findIndex((item) => item.slug === font.slug) === index).slice(0, 4));
+    if (params.has("text")) $("#lab-text").value = params.get("text").slice(0, 500);
+    else if (typeof saved.text === "string") $("#lab-text").value = saved.text.slice(0, 500);
+    const size = Number(params.get("size") || saved.size); if (size >= 20 && size <= 76) $("#size-control").value = String(size);
+    const leading = Number(params.get("leading") || saved.leading); if (leading >= 12 && leading <= 30) $("#spacing-control").value = String(leading);
+    const paper = params.get("paper") || saved.paper; if (["cream", "white", "ink"].includes(paper)) $("#paper-control").value = paper;
+    const view = params.get("view") || saved.view;
+    if (["stacked", "overlay"].includes(view)) {
+      viewMode = view;
+      document.querySelectorAll("[data-view]").forEach((button) => { const active = button.dataset.view === view; button.classList.toggle("active", active); button.setAttribute("aria-pressed", String(active)); });
+      $("#view-help").textContent = view === "overlay" ? "The same text is layered by font to compare overall texture." : "Read each font in its own specimen card.";
+    }
+    $("#size-output").value = `${$("#size-control").value}px`;
+    $("#spacing-output").value = `${(Number($("#spacing-control").value) / 10).toFixed(1)}×`;
+    grid.setAttribute("aria-busy", "false"); render();
+  }).catch(() => { $("#lab-count").textContent = "The font database could not be loaded."; grid.setAttribute("aria-busy", "false"); });
+})();

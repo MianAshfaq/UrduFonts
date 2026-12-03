@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare Urdu fonts side by side using your own text. Adjust the size and line spacing, then share your specimen.">
+  <meta name="theme-color" content="#173f35">
+  <title>Urdu Font Specimen Lab — UrduFonts</title>
+  <link rel="stylesheet" href="styles.css?v=20261203-4">
+</head>
+<body class="lab-page">
+  <header class="site-header lab-header">
+    <a class="brand" href="index.html" aria-label="UrduFonts home"><span class="brand-mark">اُ</span><span>UrduFonts</span></a>
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="index.html#library">Browse</a>
+      <a href="compare.html" aria-current="page">Specimen lab</a>
+      <a href="https://github.com/MianAshfaq/UrduFonts">GitHub</a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
+    </nav>
+  </header>
+  <main class="lab-shell">
+    <section class="lab-intro">
+      <div class="eyebrow">URDU TYPE · SIDE BY SIDE</div>
+      <h1>Find the right<br><em>voice for your words.</em></h1>
+      <p>Compare up to four fonts with the same text. Tune the specimen, then share your shortlist with anyone.</p>
+    </section>
+    <section class="lab-controls" aria-label="Specimen settings">
+      <div class="lab-sample-heading"><label for="lab-text">Your Urdu text</label><div class="lab-presets" aria-label="Specimen presets"><button type="button" data-sample="paragraph" class="active">Paragraph</button><button type="button" data-sample="poetry">Poetry</button><button type="button" data-sample="letters">Letter stress</button><button type="button" data-sample="mixed">Urdu + Latin</button></div></div>
+      <textarea class="lab-textarea" id="lab-text" lang="ur" dir="rtl" rows="3" maxlength="500" placeholder="یہاں اپنا اردو متن لکھیں">اردو زبان بہت خوبصورت ہے۔ لفظوں کی اپنی ایک دنیا ہوتی ہے۔</textarea>
+      <div class="lab-control-row">
+        <label class="lab-range"><span>Text size <output id="size-output">38px</output></span><input id="size-control" type="range" min="20" max="76" value="38"></label>
+        <label class="lab-range"><span>Line spacing <output id="spacing-output">1.8×</output></span><input id="spacing-control" type="range" min="12" max="30" value="18"></label>
+        <label class="lab-color"><span>Paper</span><select id="paper-control"><option value="cream">Warm paper</option><option value="white">White</option><option value="ink">Dark ink</option></select></label>
+      </div>
+      <div class="lab-view-row"><span>Compare layout</span><div class="lab-view-switch" role="group" aria-label="Compare layout"><button type="button" data-view="stacked" class="active" aria-pressed="true">Stacked</button><button type="button" data-view="overlay" aria-pressed="false">Overlay</button></div><p id="view-help">Read each font in its own specimen card.</p></div>
+      <div class="lab-toolbar"><p id="lab-count" aria-live="polite">Loading fonts…</p><div><button id="share-button" class="secondary-button" type="button">Share specimen</button><button id="add-font" class="primary-button" type="button">＋ Add a font</button></div></div>
+      <label class="lab-search"><span aria-hidden="true">⌕</span><span class="sr-only">Find a font to add</span><input id="lab-search" type="search" placeholder="Find a font by name…" autocomplete="off"><span class="lab-search-hint">Choose a result to add it</span></label>
+      <div class="lab-suggestions" id="lab-suggestions" role="listbox" aria-label="Font search results" hidden></div>
+    </section>
+    <section class="lab-grid" id="lab-grid" aria-label="Font specimens" aria-busy="true"></section>
+    <p class="lab-note">Font rendering depends on your browser and device. This tool compares the visible results on this page; it does not certify glyph coverage or licensing.</p>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/compare.js?v=20261203-4"></script>
+</body>
+</html>
