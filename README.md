@@ -4,6 +4,10 @@ A searchable, GitHub Pages-hosted Urdu font library and lightweight font CDN. Th
 
 **Live library:** <https://mianashfaq.github.io/UrduFonts/>
 
+**Urdu type specimen lab:** <https://mianashfaq.github.io/UrduFonts/compare.html>
+
+The specimen lab compares up to four fonts using paragraph, poetry, letter-stress, Urdu-and-Latin, or custom samples. Users can tune size and line spacing, compare layered type texture, save a PNG specimen, and share a URL that restores the settings. Previews run in the browser; results depend on browser font shaping and do not certify glyph coverage or licensing.
+
 ## Library status
 
 - 253 valid Urdu/Arabic TrueType fonts published

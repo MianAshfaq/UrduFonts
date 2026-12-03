@@ -113,6 +113,53 @@
     });
   }
 
+  async function exportPng() {
+    if (!selected.length) { toast("Add a font before saving a specimen"); return; }
+    const button = $("#export-button"); button.disabled = true; button.textContent = "Preparing…";
+    try {
+      selected.forEach(loadCss);
+      await document.fonts.ready;
+      const width = 1600, padding = 80, headerHeight = 190, panelHeight = 300, panelGap = 24;
+      const canvas = document.createElement("canvas");
+      canvas.width = width * 2; canvas.height = (headerHeight + selected.length * (panelHeight + panelGap) + padding) * 2;
+      const ctx = canvas.getContext("2d"); ctx.scale(2, 2);
+      ctx.fillStyle = "#f4f0e7"; ctx.fillRect(0, 0, width, canvas.height / 2);
+      ctx.fillStyle = "#173f35"; ctx.font = "700 20px sans-serif"; ctx.direction = "ltr"; ctx.textAlign = "left";
+      ctx.fillText("URDUFONTS · TYPE SPECIMEN", padding, 66);
+      ctx.fillStyle = "#152823"; ctx.font = "40px Georgia, serif"; ctx.fillText("A closer look at Urdu type", padding, 120);
+      const paper = $("#paper-control").value;
+      const backgrounds = { cream: "#f4f0e7", white: "#ffffff", ink: "#18231f" };
+      const foreground = paper === "ink" ? "#f4f0e7" : "#152823";
+      const text = $("#lab-text").value || "اردو زبان بہت خوبصورت ہے۔";
+      const fontSize = Number($("#size-control").value), lineHeight = Number($("#spacing-control").value) / 10;
+      selected.forEach((font, index) => {
+        const top = headerHeight + index * (panelHeight + panelGap);
+        ctx.fillStyle = backgrounds[paper]; ctx.fillRect(padding, top, width - padding * 2, panelHeight);
+        ctx.strokeStyle = "#cfc8bb"; ctx.lineWidth = 1; ctx.strokeRect(padding, top, width - padding * 2, panelHeight);
+        ctx.direction = "ltr"; ctx.textAlign = "left"; ctx.fillStyle = paper === "ink" ? "#d6ae53" : "#62716c";
+        ctx.font = "700 16px sans-serif"; ctx.fillText(`SPECIMEN ${String(index + 1).padStart(2, "0")}`, padding + 28, top + 37);
+        ctx.fillStyle = foreground; ctx.font = "24px Georgia, serif"; ctx.fillText(font.name, padding + 28, top + 76);
+        ctx.direction = "rtl"; ctx.textAlign = "right"; ctx.fillStyle = foreground;
+        ctx.font = `${fontSize}px ${JSON.stringify(font.family)}, sans-serif`;
+        const maxWidth = width - padding * 2 - 56, lines = [];
+        text.split(/\r?\n/).forEach((paragraph) => {
+          let line = "";
+          paragraph.trim().split(/\s+/).filter(Boolean).forEach((word) => {
+            if (word === ">") { if (line) lines.push(line); line = ""; return; }
+            const next = line ? `${line} ${word}` : word;
+            if (line && ctx.measureText(next).width > maxWidth) { lines.push(line); line = word; } else line = next;
+          });
+          if (line) lines.push(line);
+        });
+        const visible = lines.slice(0, Math.max(1, Math.floor((panelHeight - 100) / (fontSize * lineHeight))));
+        visible.forEach((line, row) => ctx.fillText(line, width - padding - 28, top + 145 + row * fontSize * lineHeight, maxWidth));
+      });
+      const link = document.createElement("a"); link.download = "urdufonts-specimen.png"; link.href = canvas.toDataURL("image/png"); link.click();
+      toast("Specimen PNG saved");
+    } catch { toast("Could not export. Try a smaller text sample."); }
+    finally { button.disabled = false; button.textContent = "Save PNG"; }
+  }
+
   $("#lab-text").addEventListener("input", render);
   $("#size-control").addEventListener("input", (event) => { $("#size-output").value = `${event.target.value}px`; render(); });
   $("#spacing-control").addEventListener("input", (event) => { $("#spacing-output").value = `${(Number(event.target.value) / 10).toFixed(1)}×`; render(); });
@@ -137,9 +184,12 @@
   $("#add-font").addEventListener("click", () => { search.focus(); showSuggestions(); });
   $("#share-button").addEventListener("click", async () => {
     updateUrl();
-    try { await navigator.clipboard.writeText(location.href); toast("Share link copied"); }
-    catch { toast("Copy the link from your browser address bar"); }
+    try {
+      if (navigator.share) await navigator.share({ title: "Urdu type specimen", text: "Compare this Urdu font specimen", url: location.href });
+      else { await navigator.clipboard.writeText(location.href); toast("Share link copied"); }
+    } catch (error) { if (error.name !== "AbortError") toast("Copy the link from your browser address bar"); }
   });
+  $("#export-button").addEventListener("click", exportPng);
 
   setupTheme();
   fetch("data/fonts.json").then((response) => { if (!response.ok) throw new Error("Font data unavailable"); return response.json(); }).then((data) => {

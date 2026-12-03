@@ -54,6 +54,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero-copy p { max-width: 500px; margin: 0 0 34px; color: var(--muted); font-size: 1.07rem; line-height: 1.75; }
 .primary-button, .secondary-button { display: inline-flex; align-items: center; justify-content: center; gap: 16px; border-radius: 999px; cursor: pointer; transition: transform .18s, background .18s; }
 .primary-button { padding: 15px 23px; border: 1px solid var(--green); background: var(--green); color: var(--paper); font-size: .82rem; font-weight: 800; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.hero-actions .secondary-button { min-height: 46px; padding: 12px 18px; border-color: var(--line); background: transparent; font-size: .78rem; font-weight: 800; }
 [data-theme="dark"] .primary-button { color: #132019; }
 .primary-button:hover, .secondary-button:hover { transform: translateY(-2px); }
 .hero-specimen { position: relative; min-height: 430px; padding: 32px; border-radius: 52% 52% 10px 10px; background: var(--green); color: #f7eedb; overflow: hidden; box-shadow: var(--shadow); }

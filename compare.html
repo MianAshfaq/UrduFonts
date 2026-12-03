@@ -4,9 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Compare Urdu fonts side by side using your own text. Adjust the size and line spacing, then share your specimen.">
+  <meta property="og:title" content="Urdu Type Specimen Lab — UrduFonts">
+  <meta property="og:description" content="Test Urdu fonts with poetry, letter forms, and your own text. Build and share a custom typography specimen.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mianashfaq.github.io/UrduFonts/compare.html">
   <meta name="theme-color" content="#173f35">
   <title>Urdu Font Specimen Lab — UrduFonts</title>
-  <link rel="stylesheet" href="styles.css?v=20261203-4">
+  <link rel="stylesheet" href="styles.css?v=20261203-5">
 </head>
 <body class="lab-page">
   <header class="site-header lab-header">
@@ -33,7 +37,7 @@
         <label class="lab-color"><span>Paper</span><select id="paper-control"><option value="cream">Warm paper</option><option value="white">White</option><option value="ink">Dark ink</option></select></label>
       </div>
       <div class="lab-view-row"><span>Compare layout</span><div class="lab-view-switch" role="group" aria-label="Compare layout"><button type="button" data-view="stacked" class="active" aria-pressed="true">Stacked</button><button type="button" data-view="overlay" aria-pressed="false">Overlay</button></div><p id="view-help">Read each font in its own specimen card.</p></div>
-      <div class="lab-toolbar"><p id="lab-count" aria-live="polite">Loading fonts…</p><div><button id="share-button" class="secondary-button" type="button">Share specimen</button><button id="add-font" class="primary-button" type="button">＋ Add a font</button></div></div>
+      <div class="lab-toolbar"><p id="lab-count" aria-live="polite">Loading fonts…</p><div><button id="export-button" class="secondary-button" type="button">Save PNG</button><button id="share-button" class="secondary-button" type="button">Share specimen</button><button id="add-font" class="primary-button" type="button">＋ Add a font</button></div></div>
       <label class="lab-search"><span aria-hidden="true">⌕</span><span class="sr-only">Find a font to add</span><input id="lab-search" type="search" placeholder="Find a font by name…" autocomplete="off"><span class="lab-search-hint">Choose a result to add it</span></label>
       <div class="lab-suggestions" id="lab-suggestions" role="listbox" aria-label="Font search results" hidden></div>
     </section>
@@ -41,6 +45,6 @@
     <p class="lab-note">Font rendering depends on your browser and device. This tool compares the visible results on this page; it does not certify glyph coverage or licensing.</p>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="js/compare.js?v=20261203-4"></script>
+  <script src="js/compare.js?v=20261203-5"></script>
 </body>
 </html>
