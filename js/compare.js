@@ -31,6 +31,8 @@
     { id: "bounce", name: "Soft bounce" }, { id: "swing", name: "Calligraphy swing" },
     { id: "wave", name: "Wave the lines" }, { id: "pulse", name: "Glow pulse" }
   ];
+  const artMotionFavoritesKey = "urdufonts-motion-favorites";
+  let artMotionFavorites = new Set();
 
   function toast(message) {
     const node = $("#toast"); node.textContent = message; node.classList.add("show");
@@ -98,15 +100,28 @@
     artSelect.replaceChildren(artOptions);
     artSelect.value = fonts.find((font) => font.slug === "fajer-noori-nastalique-regular-1")?.slug || headingFont.slug;
     const motionSelect = $("#art-motion");
+    const gallery = $("#art-motion-gallery");
+    try {
+      const storedFavorites = JSON.parse(localStorage.getItem(artMotionFavoritesKey) || "[]");
+      if (Array.isArray(storedFavorites)) artMotionFavorites = new Set(storedFavorites.filter((value) => typeof value === "string"));
+    } catch { artMotionFavorites = new Set(); }
     artMotionFamilies.forEach((family) => {
       const group = document.createElement("optgroup"); group.label = family.name;
       for (let variant = 1; variant <= 10; variant += 1) {
         const option = document.createElement("option"); option.value = `${family.id}-${variant}`;
         option.textContent = `${family.name} · ${String(variant).padStart(2, "0")}`; group.append(option);
+        const card = document.createElement("div"); card.className = "art-motion-card"; card.dataset.motion = option.value; card.setAttribute("role", "option"); card.setAttribute("aria-selected", "false");
+        const preview = document.createElement("button"); preview.className = "art-motion-preview"; preview.type = "button"; preview.setAttribute("aria-label", `Preview ${option.textContent}`);
+        const tile = document.createElement("canvas"); tile.className = "art-motion-tile"; tile.width = 240; tile.height = 104; tile.setAttribute("aria-hidden", "true"); preview.append(tile);
+        const name = document.createElement("span"); name.className = "art-motion-name"; name.textContent = option.textContent; preview.append(name);
+        const favorite = document.createElement("button"); favorite.className = "art-motion-favorite"; favorite.type = "button"; favorite.dataset.favorite = option.value; favorite.textContent = artMotionFavorites.has(option.value) ? "★" : "☆"; favorite.setAttribute("aria-label", `${artMotionFavorites.has(option.value) ? "Remove from" : "Add to"} favorites: ${option.textContent}`); favorite.setAttribute("aria-pressed", String(artMotionFavorites.has(option.value)));
+        card.append(preview, favorite); gallery.append(card);
       }
       motionSelect.append(group);
     });
     $("#art-motion-count").textContent = `${artMotionFamilies.length * 10} animation designs`;
+    renderArtMotionGallery();
+    drawArtMotionTiles();
     $("#art-size-output").value = `${$("#art-size").value}px`;
     $("#art-spacing-output").value = `${(Number($("#art-spacing").value) / 10).toFixed(1)}×`;
     const scene = params.get("scene") || saved.scene;
@@ -227,12 +242,53 @@
     artCanvas.style.aspectRatio = `${width} / ${height}`;
     drawArt();
   }
+  function renderArtMotionGallery() {
+    const query = $("#art-motion-search").value.trim().toLocaleLowerCase();
+    const favoritesOnly = $("#art-motion-favorites-only").checked;
+    document.querySelectorAll(".art-motion-card").forEach((card) => {
+      const value = card.dataset.motion;
+      const family = artMotionFamilies.find((item) => value.startsWith(`${item.id}-`));
+      const variant = value.slice(family.id.length + 1);
+      const matches = `${family.name} ${variant} ${value}`.toLocaleLowerCase().includes(query);
+      card.hidden = !matches || (favoritesOnly && !artMotionFavorites.has(value));
+      card.setAttribute("aria-selected", String(value === $("#art-motion").value));
+    });
+    const visible = [...document.querySelectorAll(".art-motion-card")].filter((card) => !card.hidden).length;
+    $("#art-motion-help").textContent = favoritesOnly && !visible ? "No favorites yet. Tap a star on any design to save it here." : !visible ? "No animations match that search." : `${visible} of 100 designs shown · choose a preview to animate your poster.`;
+  }
+  function drawArtMotionTiles() {
+    document.querySelectorAll(".art-motion-card").forEach((card) => {
+      const tile = card.querySelector("canvas"); const ctx = tile.getContext("2d");
+      const value = card.dataset.motion; const family = artMotionFamilies.find((item) => value.startsWith(`${item.id}-`));
+      const variant = Math.max(0, Number(value.slice(family.id.length + 1)) - 1); const phase = (artFrame % 12) / 12;
+      const eased = 1 - Math.pow(1 - Math.min(1, phase * (1.18 + variant * .035)), 3); const amount = .16 + variant * .035;
+      let x = 0, y = 0, scale = 1, rotation = 0, alpha = 1;
+      if (family.id === "rise") y = 32 * amount * (1 - eased);
+      if (family.id === "drop") y = -32 * amount * (1 - eased);
+      if (family.id === "slide-left") x = -45 * amount * (1 - eased);
+      if (family.id === "slide-right") x = 45 * amount * (1 - eased);
+      if (family.id === "zoom-in") scale = .28 + .72 * eased;
+      if (family.id === "zoom-out") scale = 1 + amount * 1.7 * (1 - eased);
+      if (family.id === "bounce") y = 30 * amount * (1 - eased) + Math.sin(eased * Math.PI * (2 + variant * .16)) * 5 * (1 - eased);
+      if (family.id === "swing") rotation = Math.sin(eased * Math.PI * 2.5) * amount * .9 * (1 - eased);
+      if (family.id === "wave") y = Math.sin(phase * Math.PI * 2 + variant * .4) * amount * 3;
+      if (family.id === "pulse") scale = 1 + Math.sin(phase * Math.PI * 2 + variant * .18) * amount * .17;
+      ctx.clearRect(0, 0, tile.width, tile.height); ctx.fillStyle = "#eff3ec"; ctx.fillRect(0, 0, tile.width, tile.height);
+      ctx.save(); ctx.globalAlpha = alpha; ctx.translate(120 + x, 50 + y); ctx.rotate(rotation); ctx.scale(scale, scale); ctx.direction = "rtl"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = "bold 27px serif"; ctx.shadowColor = "rgba(20, 60, 48, .24)"; ctx.shadowBlur = 4; ctx.fillStyle = "#174b3c"; ctx.fillText("اردو شاعری", 0, 0); ctx.restore();
+    });
+  }
   function refreshArtAnimation() {
     clearInterval(artAnimationTimer); artAnimationTimer = 0;
     drawArt(artCanvas, artFrame);
-    if (!document.hidden && ($("#art-motion").value !== "none" || ["fire", "bleed"].includes($("#art-effect").value))) {
-      artAnimationTimer = setInterval(() => { artFrame = (artFrame + 1) % 12; drawArt(artCanvas, artFrame); }, 100);
-    }
+    if (!document.hidden) {
+      artAnimationTimer = setInterval(() => {
+        artFrame = (artFrame + 1) % 12;
+        if ($("#art-motion").value !== "none" || ["fire", "bleed"].includes($("#art-effect").value)) drawArt(artCanvas, artFrame);
+        drawArtMotionTiles();
+      }, 100);
+    } else drawArtMotionTiles();
+    renderArtMotionGallery();
   }
   function chooseArtScript(value) {
     const patterns = { nastaleeq: /nastaleeq|nastalique/i, diwani: /diwani/i, thuluth: /thuluth/i, kufi: /kufi/i, naskh: /naskh/i };
@@ -303,6 +359,23 @@
   $("#art-color").addEventListener("input", () => drawArt());
   $("#art-effect").addEventListener("change", refreshArtAnimation);
   $("#art-motion").addEventListener("change", refreshArtAnimation);
+  $("#art-motion-search").addEventListener("input", renderArtMotionGallery);
+  $("#art-motion-favorites-only").addEventListener("change", renderArtMotionGallery);
+  $("#art-motion-gallery").addEventListener("click", (event) => {
+    const favorite = event.target.closest("[data-favorite]");
+    if (favorite) {
+      const value = favorite.dataset.favorite;
+      if (artMotionFavorites.has(value)) artMotionFavorites.delete(value); else artMotionFavorites.add(value);
+      try { localStorage.setItem(artMotionFavoritesKey, JSON.stringify([...artMotionFavorites])); } catch {}
+      favorite.textContent = artMotionFavorites.has(value) ? "★" : "☆";
+      favorite.setAttribute("aria-pressed", String(artMotionFavorites.has(value)));
+      const family = artMotionFamilies.find((item) => value.startsWith(`${item.id}-`));
+      favorite.setAttribute("aria-label", `${artMotionFavorites.has(value) ? "Remove from" : "Add to"} favorites: ${family.name} · ${value.slice(family.id.length + 1)}`);
+      renderArtMotionGallery(); return;
+    }
+    const preview = event.target.closest(".art-motion-preview");
+    if (preview) { const card = preview.closest(".art-motion-card"); $("#art-motion").value = card.dataset.motion; artFrame = 0; refreshArtAnimation(); }
+  });
   document.querySelectorAll("[data-art-align]").forEach((button) => button.addEventListener("click", () => {
     artState.alignment = button.dataset.artAlign;
     document.querySelectorAll("[data-art-align]").forEach((item) => { const active = item === button; item.classList.toggle("active", active); item.setAttribute("aria-pressed", String(active)); });

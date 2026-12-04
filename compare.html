@@ -10,7 +10,7 @@
   <meta property="og:url" content="https://mianashfaq.github.io/UrduFonts/compare.html">
   <meta name="theme-color" content="#173f35">
   <title>Urdu Font & Calligraphy Studio — UrduFonts</title>
-  <link rel="stylesheet" href="styles.css?v=20261203-10">
+  <link rel="stylesheet" href="styles.css?v=20261204-11">
 </head>
 <body class="lab-page">
   <header class="site-header lab-header">
@@ -75,7 +75,7 @@
           <label class="lab-range art-size"><span>Text size <output id="art-size-output">64px</output></span><input id="art-size" type="range" min="32" max="116" value="64"></label>
           <label class="lab-range art-spacing"><span>Line spacing <output id="art-spacing-output">1.4×</output></span><input id="art-spacing" type="range" min="10" max="24" value="14"></label>
           <div class="art-controls-row art-bottom-row"><label class="art-color">Text color <input id="art-color" type="color" value="#ffffff"></label><label class="art-field art-effect">Text finish<select id="art-effect"><option value="clean">Clean</option><option value="calligraphy">Calligraphy ink</option><option value="gold">Gold foil</option><option value="glass">Glass panel</option><option value="fire">Fire lettering · animated</option><option value="bleed">Ink bleed · animated</option></select></label></div>
-          <label class="art-field art-motion-field">Text animation<select id="art-motion"><option value="none">No animation · still design</option></select><small><strong id="art-motion-count">100 animation designs</strong> · preview live, download as GIF</small></label>
+          <div class="art-motion-field"><div class="art-motion-heading"><label for="art-motion-search">Animation designs</label><strong id="art-motion-count">100 designs</strong></div><div class="art-motion-toolbar"><input id="art-motion-search" type="search" placeholder="Search animations…" aria-label="Search animation designs"><label class="art-motion-filter"><input id="art-motion-favorites-only" type="checkbox"> Favorites</label></div><div id="art-motion-gallery" class="art-motion-gallery" role="listbox" aria-label="Animation designs" aria-describedby="art-motion-help"></div><p id="art-motion-help" class="art-motion-help">Choose a preview to apply it. Add a favorite with the star.</p><select id="art-motion" class="visually-hidden" aria-hidden="true" tabindex="-1"><option value="none">No animation · still design</option></select></div>
           <div class="art-align-row"><span>Text alignment</span><div class="lab-view-switch" role="group" aria-label="Text alignment"><button type="button" data-art-align="right" class="active" aria-pressed="true">Right</button><button type="button" data-art-align="center" aria-pressed="false">Center</button><button type="button" data-art-align="left" aria-pressed="false">Left</button></div></div>
           <div class="art-actions"><button id="art-save-png" class="secondary-button" type="button" disabled>Save PNG</button><button id="art-save-gif" class="primary-button" type="button" disabled>Save animated GIF</button></div><p class="art-export-note">GIFs use a smaller color palette; PNG keeps full photo quality.</p>
         </div>
@@ -85,6 +85,6 @@
     <p class="lab-note">Font rendering depends on your browser and device. This tool compares the visible results on this page; it does not certify glyph coverage or licensing.</p>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="js/compare.js?v=20261203-10"></script>
+  <script src="js/compare.js?v=20261204-11"></script>
 </body>
 </html>
